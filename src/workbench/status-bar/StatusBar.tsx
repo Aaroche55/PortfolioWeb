@@ -1,0 +1,68 @@
+import type { ReactNode } from 'react'
+import { executeCommand } from '@/app/commands'
+import { Icon } from '@/components/Icon'
+import type { IconName } from '@/components/icons'
+import { cx } from '@/lib/cx'
+import { useTheme } from '@/state/theme'
+import { getTheme } from '@/themes/registry'
+import { CommandIds } from '../commandIds'
+
+export function StatusBar() {
+  const themeId = useTheme((state) => state.themeId)
+
+  return (
+    <footer className="flex h-6 shrink-0 items-stretch justify-between border-t border-line bg-statusbar text-[12px] text-fg-statusbar select-none">
+      <div className="flex items-stretch">
+        <StatusItem
+          icon="code"
+          title="aaronroche.ie"
+          className="bg-accent px-3 text-on-accent hover:bg-accent-strong"
+        />
+        <StatusItem icon="git-branch" title="Current branch">
+          main
+        </StatusItem>
+        <StatusItem icon="check" iconClassName="text-success" title="Available for opportunities">
+          open to work
+        </StatusItem>
+      </div>
+
+      <div className="flex items-stretch">
+        <StatusItem
+          icon="paintcan"
+          title="Change color theme"
+          onClick={() => executeCommand(CommandIds.nextTheme)}
+        >
+          {getTheme(themeId).label}
+        </StatusItem>
+        <StatusItem icon="bell" title="No notifications" />
+      </div>
+    </footer>
+  )
+}
+
+interface StatusItemProps {
+  icon: IconName
+  title: string
+  children?: ReactNode
+  onClick?: () => void
+  className?: string
+  iconClassName?: string
+}
+
+function StatusItem({ icon, title, children, onClick, className, iconClassName }: StatusItemProps) {
+  return (
+    <button
+      type="button"
+      title={title}
+      aria-label={children ? undefined : title}
+      onClick={onClick}
+      className={cx(
+        'flex items-center gap-1.5 px-2 transition-colors duration-100 hover:bg-hover hover:text-fg',
+        className,
+      )}
+    >
+      <Icon name={icon} size={14} className={iconClassName} />
+      {children}
+    </button>
+  )
+}
