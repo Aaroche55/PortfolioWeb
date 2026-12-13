@@ -1,56 +1,47 @@
-# Contact Form Setup Instructions
+# Contact Form Setup
 
-The contact form is configured to use **Formspree** for handling form submissions. Follow these steps to activate it:
+The contact form is `contact.sh` in the portfolio. Visitors fill in its variables and press
+**Run**, or type `contact` in the terminal. Messages are sent through
+[Formspree](https://formspree.io/).
 
-## Steps to Set Up Formspree:
+## Where the settings live
 
-### 1. Create a Formspree Account
-- Go to [https://formspree.io/](https://formspree.io/)
-- Sign up for a free account (no credit card required)
-- Free tier includes 50 submissions/month
+Everything is in `src/content/contact.sh`:
 
-### 2. Create a New Form
-- After logging in, click "New Project" or "New Form"
-- Give your form a name (e.g., "Portfolio Contact Form")
-- Formspree will generate a unique Form ID for you
+```sh
+TOPIC="general" # general | job | collaboration | research | other
 
-### 3. Get Your Form ID
-- Your Form ID will look something like: `xyzabc123`
-- The full endpoint URL will be: `https://formspree.io/f/xyzabc123`
+LOCATION="Wexford, Ireland"
+LINKEDIN="https://www.linkedin.com/in/roche-aaron/"
+GITHUB="https://github.com/Aaroche55"
+ENDPOINT="https://formspree.io/f/xzzjvwdj"
+```
 
-### 4. Update the Code
-- Open `src/pages/Contact.jsx`
-- Find line 30 where it says: `'https://formspree.io/f/YOUR_FORM_ID'`
-- Replace `YOUR_FORM_ID` with your actual Form ID
-- Example: `'https://formspree.io/f/xyzabc123'`
+- **`ENDPOINT`** is the Formspree form that receives messages.
+- **The comment after `TOPIC`** lists the topics visitors can choose from.
+- **`LOCATION`, `LINKEDIN` and `GITHUB`** are shown on the contact page, in menus and in the terminal.
 
-### 5. Set Email Destination
-- In your Formspree dashboard, configure where you want to receive emails
-- You can set it to forward to your preferred email address
+## Changing the Formspree form
 
-### 6. Deploy
-- Commit your changes
-- Run `npm run deploy` to publish to GitHub Pages
-- Test the form on your live site!
+1. Sign in at [formspree.io](https://formspree.io/) and create a form, or open the existing one.
+2. Copy its endpoint, which looks like `https://formspree.io/f/abcdwxyz`.
+3. Paste it as `ENDPOINT` in `src/content/contact.sh`.
+4. In the Formspree dashboard, set the email address that messages are forwarded to.
+5. Rebuild and deploy (`npm run deploy`).
 
-## Alternative Option: EmailJS
+## What gets sent
 
-If you prefer EmailJS instead:
+Each message is a JSON `POST` with these fields:
 
-1. Sign up at [https://www.emailjs.com/](https://www.emailjs.com/)
-2. Install the package: `npm install @emailjs/browser`
-3. Follow their React integration guide
-4. Update the `handleSubmit` function in `Contact.jsx`
+- `name`
+- `email` (Formspree uses it as the reply-to address)
+- `topic`
+- `message`
+- `_subject` (e.g. "Portfolio message from Jane")
+
+There is also a hidden "honeypot" field. Spam bots fill it in, and those messages are quietly dropped.
 
 ## Testing
 
-Once deployed, you can test the form by:
-1. Visiting your live site
-2. Filling out the contact form
-3. Submitting it
-4. Checking your configured email inbox
-
----
-
-**Current Status:** Form code is ready, just needs a valid Formspree Form ID to be activated.
-
+Send a test message from the live site, then check the configured inbox. The **Output** panel in
+the site shows each step, along with any error Formspree returns.
