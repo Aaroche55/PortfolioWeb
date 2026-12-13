@@ -1,7 +1,7 @@
 ---
 title: This Portfolio
 year: 2026
-status: In progress
+status: Completed
 category: Web Development
 tags: [TypeScript, React, Vite, Tailwind CSS, Shiki]
 github: https://github.com/Aaroche55/PortfolioWeb
