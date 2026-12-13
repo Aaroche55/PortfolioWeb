@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { IconButton } from '@/components/IconButton'
 import { Sash } from '@/components/Sash'
 import { SIDEBAR_SIZE, useLayout } from '@/state/layout'
+import { Explorer } from './explorer/Explorer'
 import { ViewPlaceholder } from './ViewPlaceholder'
 import { getSidebarView } from './views'
 
@@ -36,7 +37,7 @@ export function Sidebar() {
       </div>
 
       <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
-        <ViewPlaceholder view={view} />
+        {view.id === 'explorer' ? <Explorer /> : <ViewPlaceholder view={view} />}
       </div>
 
       <Sash
