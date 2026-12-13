@@ -1,0 +1,57 @@
+/* Daylight: a clean light theme with a violet accent. */
+:root[data-theme='daylight'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --ide-bg-titlebar: #f3f1f8;
+  --ide-bg-activitybar: #f3f1f8;
+  --ide-bg-sidebar: #f8f7fb;
+  --ide-bg-editor: #ffffff;
+  --ide-bg-panel: #fcfbfe;
+  --ide-bg-statusbar: #f3f1f8;
+  --ide-bg-tabs: #f3f1f8;
+  --ide-bg-tab-active: #ffffff;
+  --ide-bg-widget: #ffffff;
+  --ide-bg-input: #ffffff;
+  --ide-bg-hover: rgb(36 22 72 / 0.055);
+  --ide-bg-active: rgb(124 58 237 / 0.1);
+  --ide-bg-selection: rgb(124 58 237 / 0.18);
+
+  /* Text */
+  --ide-fg: #1d1a26;
+  --ide-fg-muted: #57516b;
+  --ide-fg-subtle: #8f89a3;
+  --ide-fg-statusbar: #57516b;
+
+  /* Lines */
+  --ide-line: #e6e2ef;
+  --ide-line-strong: #d4cee2;
+
+  /* Accent */
+  --ide-accent: #7c3aed;
+  --ide-accent-strong: #6d28d9;
+  --ide-accent-text: #6d28d9;
+  --ide-on-accent: #ffffff;
+  --ide-focus: #7c3aed;
+
+  /* Status */
+  --ide-success: #15803d;
+  --ide-warning: #b45309;
+  --ide-error: #dc2626;
+  --ide-info: #2563eb;
+
+  --ide-shadow-widget: 0 12px 32px -8px rgb(30 20 60 / 0.18), 0 0 0 1px rgb(30 20 60 / 0.08);
+
+  /* Syntax (Shiki CSS-variables theme) */
+  --shiki-foreground: #1d1a26;
+  --shiki-background: transparent;
+  --shiki-token-keyword: #7c3aed;
+  --shiki-token-string: #18794e;
+  --shiki-token-string-expression: #18794e;
+  --shiki-token-function: #1d4ed8;
+  --shiki-token-constant: #b45309;
+  --shiki-token-parameter: #be185d;
+  --shiki-token-comment: #8f89a3;
+  --shiki-token-punctuation: #6b6580;
+  --shiki-token-link: #6d28d9;
+}
