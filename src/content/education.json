@@ -1,0 +1,37 @@
+{
+  "degrees": [
+    {
+      "degree": "Integrated Bachelor's/Master's in Immersive Software Engineering",
+      "institution": "University of Limerick",
+      "location": "Limerick, Ireland",
+      "start": 2023,
+      "end": 2027,
+      "status": "In progress",
+      "gpa": "3.4 / 4.0",
+      "coursework": [
+        "Data Structures and Algorithms",
+        "Software Engineering",
+        "Software Architecture",
+        "Software Testing",
+        "AI and Machine Learning",
+        "Database Systems",
+        "Web Development",
+        "Cloud Computing",
+        "DevOps Practices",
+        "Computer Networks",
+        "Operating Systems",
+        "Embedded Systems",
+        "Cybersecurity",
+        "Ethical Hacking",
+        "Blockchain Technology",
+        "Discrete Mathematics",
+        "Research Methodologies",
+        "Project Management"
+      ],
+      "achievements": [
+        "Completed three industry internships",
+        "Took part in hackathons and coding competitions"
+      ]
+    }
+  ]
+}

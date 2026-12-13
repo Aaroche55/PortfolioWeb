@@ -1,0 +1,41 @@
+{
+  "name": "aaron-roche",
+  "version": "4.0.0",
+  "description": "Software engineering student and researcher. Reinforcement learning, robotics and autonomous systems.",
+  "author": "Aaron Roche",
+  "license": "open-to-work",
+  "homepage": "https://aaronroche.ie",
+  "repository": "github:Aaroche55",
+  "keywords": [
+    "reinforcement-learning",
+    "robotics",
+    "machine-learning",
+    "software-engineering"
+  ],
+  "dependencies": {
+    "java": "advanced",
+    "python": "advanced",
+    "r": "advanced",
+    "c++": "advanced",
+    "typescript": "proficient",
+    "c": "proficient",
+    "scala": "proficient",
+    "haskell": "proficient"
+  },
+  "mlDependencies": {
+    "reinforcement-learning": "advanced",
+    "language-modelling": "proficient",
+    "deep-learning": "proficient",
+    "computer-vision": "familiar"
+  },
+  "roboticsDependencies": {
+    "nvidia-isaac-lab": "proficient",
+    "ros": "familiar"
+  },
+  "devDependencies": {
+    "git": "advanced",
+    "docker": "advanced",
+    "github-actions": "proficient",
+    "ci-cd": "proficient"
+  }
+}
