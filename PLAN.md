@@ -288,7 +288,7 @@ At the end of each phase, work pauses for a review in the browser.
 - [x] **4. Interaction:**
   - Command registry and keybindings.
   - Command palette, terminal playground and title-bar menus.
-- [ ] **5. Features:**
+- [x] **5. Features:**
   - Welcome tab, contact form, and the Problems and Output panels.
   - All themes and the CV switch.
 - [ ] **6. Responsive:** the tablet and mobile layouts.
