@@ -5,13 +5,13 @@ import { MenuPopup } from '@/components/Menu'
 import type { IconName } from '@/components/icons'
 import { cx } from '@/lib/cx'
 import { formatChord } from '@/lib/keys'
-import { useLayout } from '@/state/layout'
+import { selectSidebarOpen, useLayout } from '@/state/layout'
 import { preloadSidebarView } from '../sidebar/viewLoaders'
 import { SIDEBAR_VIEWS } from '../sidebar/views'
 import { ACCOUNT_MENU, MANAGE_MENU } from '../title-bar/menus'
 
 export function ActivityBar() {
-  const sidebarVisible = useLayout((state) => state.sidebarVisible)
+  const sidebarVisible = useLayout(selectSidebarOpen)
   const sidebarView = useLayout((state) => state.sidebarView)
   const toggleView = useLayout((state) => state.toggleView)
   const [menu, setMenu] = useState<{

@@ -2,19 +2,21 @@ import { executeCommand } from '@/app/commands'
 import { Icon } from '@/components/Icon'
 import { IconButton } from '@/components/IconButton'
 import { preloadPalette } from '@/features/palette/load'
-import { useLayout } from '@/state/layout'
+import { selectPanelOpen, selectSidebarOpen, useLayout } from '@/state/layout'
 import { CommandIds } from '../commandIds'
+import { CompactMenu } from './CompactMenu'
 import { MenuBar } from './MenuBar'
 
 export function TitleBar() {
-  const sidebarVisible = useLayout((state) => state.sidebarVisible)
-  const panelVisible = useLayout((state) => state.panelVisible)
+  const sidebarVisible = useLayout(selectSidebarOpen)
+  const panelVisible = useLayout(selectPanelOpen)
+  const compact = useLayout((state) => state.viewport !== 'desktop')
 
   return (
     <header className="relative flex h-[38px] shrink-0 items-center gap-3 border-b border-line bg-titlebar px-3 select-none">
       <WindowControls />
 
-      <MenuBar />
+      {compact ? <CompactMenu /> : <MenuBar />}
 
       <div className="absolute left-1/2 w-[min(36vw,520px)] -translate-x-1/2">
         <button

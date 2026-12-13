@@ -6,7 +6,7 @@ import { useOutput } from '@/features/output/state'
 import { useTerminal } from '@/features/terminal/state'
 import { useEditor } from '@/state/editor'
 import { WELCOME_PATH } from '@/state/editorInputs'
-import { useLayout } from '@/state/layout'
+import { selectPanelOpen, useLayout } from '@/state/layout'
 import { useTheme } from '@/state/theme'
 import { getFile, PROFILE } from '@/vfs'
 import { CommandIds } from './commandIds'
@@ -210,8 +210,8 @@ export function registerWorkbenchCommands(): () => void {
       category: 'Terminal',
       keybinding: 'ctrl+`',
       run: () => {
-        const { panelVisible, panelTab, togglePanel } = layout()
-        if (panelVisible && panelTab === 'terminal') togglePanel(false)
+        const state = layout()
+        if (selectPanelOpen(state) && state.panelTab === 'terminal') state.togglePanel(false)
         else focusTerminal()
       },
     },
