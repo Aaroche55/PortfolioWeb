@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useRef, type RefObject } from 'react'
-import { useLayout } from '@/state/layout'
+import { selectSidebarOpen, useLayout } from '@/state/layout'
 import { buildQuery } from './engine'
 import { useSearch } from './state'
 
@@ -128,7 +128,11 @@ export function useSearchHighlights(
   const wholeWord = useSearch((state) => state.wholeWord)
   const regexMode = useSearch((state) => state.regex)
   const reveal = useSearch((state) => state.reveal)
-  const searchOpen = useLayout((state) => state.sidebarVisible && state.sidebarView === 'search')
+  // On smaller screens the drawer closes when a result opens, so the Search view counts as open.
+  const searchOpen = useLayout(
+    (state) =>
+      state.sidebarView === 'search' && (state.viewport !== 'desktop' || selectSidebarOpen(state)),
+  )
   const rangesRef = useRef<Range[]>([])
 
   // Paint every match.
