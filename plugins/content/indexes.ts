@@ -1,5 +1,7 @@
 import type {
+  ContactData,
   EducationData,
+  Profile,
   SearchIndexEntry,
   SkillIndexGroup,
   SkillsData,
@@ -173,4 +175,29 @@ function shortHash(input: string): string {
     hash = Math.imul(hash, 0x01000193)
   }
   return (hash >>> 0).toString(16).padStart(8, '0').slice(0, 7)
+}
+
+/** Facts about Aaron that the UI shows in several places, gathered from the content. */
+export function buildProfile(
+  files: VfsFile[],
+  education: EducationData | undefined,
+  contact: ContactData | undefined,
+  skills: SkillsData | undefined,
+): Profile {
+  const readme = files.find((file) => file.path === 'README.md')
+  const degree = education?.degrees[0]
+  return {
+    name: readme?.title ?? 'Aaron Roche',
+    tagline: readme?.description ?? '',
+    location: contact?.location,
+    links: contact?.links ?? [],
+    education: degree && {
+      degree: degree.degree,
+      institution: degree.institution,
+      start: degree.start,
+      end: degree.end,
+      status: degree.status,
+    },
+    keywords: skills?.keywords ?? [],
+  }
 }
