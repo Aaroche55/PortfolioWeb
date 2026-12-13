@@ -20,7 +20,7 @@
   /* Text */
   --ide-fg: #1d1a26;
   --ide-fg-muted: #57516b;
-  --ide-fg-subtle: #8f89a3;
+  --ide-fg-subtle: #6d6781;
   --ide-fg-statusbar: #57516b;
 
   /* Lines */
@@ -38,7 +38,7 @@
   --ide-success: #15803d;
   --ide-warning: #b45309;
   --ide-error: #dc2626;
-  --ide-info: #2563eb;
+  --ide-info: #1d4ed8;
 
   --ide-shadow-widget: 0 12px 32px -8px rgb(30 20 60 / 0.18), 0 0 0 1px rgb(30 20 60 / 0.08);
 
@@ -51,7 +51,7 @@
   --shiki-token-function: #1d4ed8;
   --shiki-token-constant: #b45309;
   --shiki-token-parameter: #be185d;
-  --shiki-token-comment: #8f89a3;
+  --shiki-token-comment: #6d6781;
   --shiki-token-punctuation: #6b6580;
   --shiki-token-link: #6d28d9;
 }
