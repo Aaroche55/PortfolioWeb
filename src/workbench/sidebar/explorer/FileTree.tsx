@@ -147,7 +147,7 @@ export function FileTree() {
             onPointerEnter={isFolder ? undefined : () => prefetchFile(node.path)}
             style={{ paddingLeft: BASE_PADDING + depth * INDENT }}
             className={cx(
-              'relative flex h-[22px] cursor-pointer items-center gap-1.5 pr-3 select-none',
+              'relative flex h-[22px] cursor-pointer items-center gap-1.5 pr-3 select-none pointer-coarse:h-10',
               '-outline-offset-1 outline-focus group-focus-visible/tree:data-focused:outline',
               isActive ? 'bg-active text-fg' : 'text-fg-muted hover:bg-hover hover:text-fg',
             )}

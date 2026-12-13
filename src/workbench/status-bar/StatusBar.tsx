@@ -15,7 +15,7 @@ export function StatusBar() {
   const themeId = useTheme((state) => state.themeId)
 
   return (
-    <footer className="flex h-6 shrink-0 items-stretch justify-between border-t border-line bg-statusbar text-[12px] text-fg-statusbar select-none">
+    <footer className="scrollbar-none flex h-6 shrink-0 items-stretch justify-between overflow-x-auto border-t border-line bg-statusbar text-[12px] whitespace-nowrap text-fg-statusbar select-none pointer-coarse:h-8">
       <div className="flex items-stretch">
         <StatusItem
           icon="code"
@@ -32,15 +32,23 @@ export function StatusBar() {
       </div>
 
       <div className="flex items-stretch">
-        <EditorStatus />
+        <span className="flex items-stretch max-md:hidden">
+          <EditorStatus />
+        </span>
+        <StatusItem
+          icon="terminal"
+          title="Toggle Terminal"
+          onClick={() => executeCommand(CommandIds.toggleTerminal)}
+          className="px-3 md:hidden"
+        />
         <StatusItem
           icon="paintcan"
           title="Change color theme"
           onClick={() => executeCommand(CommandIds.selectTheme)}
         >
-          {getTheme(themeId).label}
+          <span className="max-sm:hidden">{getTheme(themeId).label}</span>
         </StatusItem>
-        <StatusItem icon="bell" title="No notifications" />
+        <StatusItem icon="bell" title="No notifications" className="max-md:hidden" />
       </div>
     </footer>
   )
@@ -109,7 +117,7 @@ function StatusItem({ icon, title, children, onClick, className, iconClassName }
       aria-label={children ? undefined : title}
       onClick={onClick}
       className={cx(
-        'flex items-center gap-1.5 px-2 transition-colors duration-100 hover:bg-hover hover:text-fg',
+        'flex shrink-0 items-center gap-1.5 px-2 transition-colors duration-100 hover:bg-hover hover:text-fg',
         className,
       )}
     >

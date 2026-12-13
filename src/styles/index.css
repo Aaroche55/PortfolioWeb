@@ -142,6 +142,15 @@
   }
 }
 
+/* iOS zooms into any input smaller than 16px when it's focused. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

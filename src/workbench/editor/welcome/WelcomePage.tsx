@@ -69,7 +69,7 @@ export function WelcomePage() {
 
   return (
     <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto w-full max-w-[1000px] px-8 pt-14 pb-16 sm:px-12">
+      <div className="mx-auto w-full max-w-[1000px] px-5 pt-8 pb-16 sm:px-12 sm:pt-14">
         <header className="flex items-center gap-5">
           <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent-text">
             <Logo size={40} />
