@@ -8,7 +8,7 @@ declare module '*.svg?codicon' {
 
 /** See plugins/content. */
 declare module 'virtual:content' {
-  import type { FileContent, Profile, TreeNode, VfsFile } from '@/vfs/types'
+  import type { FileContent, Problem, Profile, TreeNode, VfsFile } from '@/vfs/types'
   export const files: readonly VfsFile[]
   export const tree: readonly TreeNode[]
   /** Extra routes (e.g. folder URLs) mapped to the path of the file they open. */
@@ -16,6 +16,7 @@ declare module 'virtual:content' {
   /** Number of in-progress "changes" in the Source Control view. */
   export const scmChangeCount: number
   export const profile: Profile
+  export const problems: readonly Problem[]
   export const loaders: Readonly<Record<string, () => Promise<{ default: FileContent }>>>
 }
 

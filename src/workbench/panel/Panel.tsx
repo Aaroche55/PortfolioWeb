@@ -1,5 +1,6 @@
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useRef, type ComponentType } from 'react'
 import { executeCommand } from '@/app/commands'
+import { useProblems } from '@/features/problems/useProblems'
 import { loadTerminal } from '@/features/terminal/load'
 import { IconButton } from '@/components/IconButton'
 import { Sash } from '@/components/Sash'
@@ -7,13 +8,27 @@ import { cx } from '@/lib/cx'
 import { PANEL_SIZE, useLayout, type PanelTabId } from '@/state/layout'
 import { CommandIds } from '../commandIds'
 
-const TABS: readonly { id: PanelTabId; title: string; placeholder?: string }[] = [
-  { id: 'problems', title: 'Problems', placeholder: 'No problems have been detected… yet.' },
-  { id: 'output', title: 'Output', placeholder: 'Output from the contact form appears here.' },
+const TABS: readonly { id: PanelTabId; title: string }[] = [
+  { id: 'problems', title: 'Problems' },
+  { id: 'output', title: 'Output' },
   { id: 'terminal', title: 'Terminal' },
 ]
 
-const Terminal = lazy(loadTerminal)
+// Each view's code loads the first time it's shown, separately from the main bundle.
+const VIEWS: Record<PanelTabId, ComponentType> = {
+  problems: lazy(() =>
+    import('@/features/problems/ProblemsView').then((m) => ({ default: m.ProblemsView })),
+  ),
+  output: lazy(() =>
+    import('@/features/output/OutputView').then((m) => ({ default: m.OutputView })),
+  ),
+  terminal: lazy(loadTerminal),
+}
+
+const CLEAR_ACTIONS: Partial<Record<PanelTabId, { label: string; command: string }>> = {
+  terminal: { label: 'Clear Terminal', command: CommandIds.clearTerminal },
+  output: { label: 'Clear Output', command: CommandIds.clearOutput },
+}
 
 /** Keep at least this much of the editor visible when the panel is dragged tall. */
 const EDITOR_MIN_HEIGHT = 120
@@ -27,8 +42,11 @@ export function Panel() {
   const setPanelHeight = useLayout((state) => state.setPanelHeight)
   const togglePanel = useLayout((state) => state.togglePanel)
   const ref = useRef<HTMLElement>(null)
+  const problemCount = useProblems().length
 
   const active = TABS.find((tab) => tab.id === activeTab) ?? TABS[0]!
+  const View = VIEWS[active.id]
+  const clearAction = CLEAR_ACTIONS[active.id]
 
   return (
     <section
@@ -61,17 +79,22 @@ export function Panel() {
                 )}
               >
                 {tab.title}
+                {tab.id === 'problems' && problemCount > 0 && (
+                  <span className="ml-1.5 rounded-full bg-hover px-1.5 py-px text-[10px] tracking-normal text-fg-muted">
+                    {problemCount}
+                  </span>
+                )}
               </button>
             )
           })}
         </div>
 
         <div className="flex items-center gap-0.5">
-          {active.id === 'terminal' && (
+          {clearAction && (
             <IconButton
               icon="trash"
-              label="Clear Terminal"
-              onClick={() => executeCommand(CommandIds.clearTerminal)}
+              label={clearAction.label}
+              onClick={() => executeCommand(clearAction.command)}
             />
           )}
           <IconButton
@@ -84,17 +107,10 @@ export function Panel() {
       </div>
 
       <div role="tabpanel" aria-label={active.title} className="min-h-0 flex-1">
-        {active.id === 'terminal' ? (
-          // The terminal's code loads with the panel, separately from the main bundle.
-          visible && (
-            <Suspense fallback={null}>
-              <Terminal />
-            </Suspense>
-          )
-        ) : (
-          <p className="h-full overflow-auto px-5 py-2 font-mono text-[12px] text-fg-subtle">
-            {active.placeholder}
-          </p>
+        {visible && (
+          <Suspense fallback={null}>
+            <View />
+          </Suspense>
         )}
       </div>
 

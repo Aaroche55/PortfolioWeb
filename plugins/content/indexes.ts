@@ -1,5 +1,6 @@
 import type {
   ContactData,
+  Problem,
   EducationData,
   Profile,
   SearchIndexEntry,
@@ -200,4 +201,70 @@ export function buildProfile(
     },
     keywords: skills?.keywords ?? [],
   }
+}
+
+/**
+ * The Problems panel's contents: honest, light-hearted "warnings" generated
+ * from the content, each pointing at the line it's about.
+ */
+export function buildProblems(
+  files: VfsFile[],
+  texts: Map<string, string>,
+  education: EducationData | undefined,
+  skills: SkillsData | undefined,
+): Problem[] {
+  const problems: Problem[] = []
+  const lineOf = (path: string | undefined, needle: string): number | undefined => {
+    const text = path ? texts.get(path) : undefined
+    const index = text?.split('\n').findIndex((line) => line.includes(needle)) ?? -1
+    return index === -1 ? undefined : index + 1
+  }
+
+  const educationFile = files.find((file) => file.view === 'education')
+  for (const degree of education?.degrees ?? []) {
+    if (degree.status === 'Completed') continue
+    problems.push({
+      path: educationFile?.path,
+      line: lineOf(educationFile?.path, '"status"'),
+      severity: 'warning',
+      message: `TODO: graduate (expected ${degree.end})`,
+      code: 'degree-in-progress',
+    })
+  }
+
+  if (!files.some((file) => file.name === 'cv.pdf')) {
+    problems.push({
+      severity: 'warning',
+      message: 'cv.pdf not found. A fresh CV is on its way.',
+      code: 'missing-cv',
+    })
+  }
+
+  const skillsFile = files.find((file) => file.view === 'skills')
+  for (const group of skills?.groups ?? []) {
+    for (const skill of group.skills) {
+      if (skill.level !== 'familiar') continue
+      problems.push({
+        path: skillsFile?.path,
+        line: lineOf(skillsFile?.path, `"${skill.name}"`),
+        severity: 'info',
+        message: `"${skill.name}" is at "familiar". An upgrade is in progress.`,
+        code: 'skill-outdated',
+      })
+    }
+  }
+
+  const readme = files.find((file) => file.path === 'README.md')
+  const openToWork = lineOf(readme?.path, 'Open to')
+  if (openToWork) {
+    problems.push({
+      path: readme?.path,
+      line: openToWork,
+      severity: 'info',
+      message: 'Open to work. This will resolve itself once Aaron is hired.',
+      code: 'open-to-work',
+    })
+  }
+
+  return problems
 }

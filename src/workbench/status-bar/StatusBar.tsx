@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react'
 import { executeCommand } from '@/app/commands'
+import { countBySeverity, useProblems } from '@/features/problems/useProblems'
 import { Icon } from '@/components/Icon'
 import type { IconName } from '@/components/icons'
 import { cx } from '@/lib/cx'
 import { useCursor } from '@/state/cursor'
 import { selectActiveTab, useEditor } from '@/state/editor'
+import { describeInput } from '@/state/editorInputs'
 import { useTheme } from '@/state/theme'
 import { getTheme } from '@/themes/registry'
-import { getFile } from '@/vfs'
 import { CommandIds } from '../commandIds'
 
 export function StatusBar() {
@@ -27,6 +28,7 @@ export function StatusBar() {
         <StatusItem icon="check" iconClassName="text-success" title="Available for opportunities">
           open to work
         </StatusItem>
+        <ProblemCounts />
       </div>
 
       <div className="flex items-stretch">
@@ -44,12 +46,29 @@ export function StatusBar() {
   )
 }
 
+function ProblemCounts() {
+  const { errors, warnings } = countBySeverity(useProblems())
+  return (
+    <button
+      type="button"
+      title={`${errors} errors, ${warnings} warnings`}
+      onClick={() => executeCommand(CommandIds.showProblems)}
+      className="flex items-center gap-1.5 px-2 transition-colors duration-100 hover:bg-hover hover:text-fg"
+    >
+      <Icon name="error" size={14} />
+      {errors}
+      <Icon name="warning" size={14} className="ml-1" />
+      {warnings}
+    </button>
+  )
+}
+
 /** Details of the active file: cursor position or preview mode, and language. */
 function EditorStatus() {
   const tab = useEditor(selectActiveTab)
   const position = useCursor((state) => state.position)
-  const file = tab && getFile(tab.path)
-  if (!tab || !file) return null
+  const file = tab && describeInput(tab.path)
+  if (!tab || !file || file.virtual) return null
 
   return (
     <>
