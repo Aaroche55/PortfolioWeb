@@ -16,8 +16,10 @@
       ;(function () {
         try {
           var saved = localStorage.getItem('ar.theme')
+          var contrast = matchMedia('(prefers-contrast: more)').matches
           var light = matchMedia('(prefers-color-scheme: light)').matches
-          document.documentElement.dataset.theme = saved || (light ? 'daylight' : 'amethyst')
+          document.documentElement.dataset.theme =
+            saved || (contrast ? 'contrast' : light ? 'daylight' : 'amethyst')
         } catch (e) {}
       })()
     </script>

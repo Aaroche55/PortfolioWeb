@@ -3,6 +3,9 @@
 /* Themes: one file per theme, registered in src/themes/registry.ts. */
 @import '../themes/amethyst.css';
 @import '../themes/daylight.css';
+@import '../themes/ember.css';
+@import '../themes/contrast.css';
+@import '../themes/neon.css';
 @import './editor.css';
 
 /* Content files are data, not markup: don't scan them for class names. */

@@ -1,0 +1,57 @@
+/* Ember: a warm, low-contrast dark theme with an amber accent. Easy on the eyes at night. */
+:root[data-theme='ember'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ide-bg-titlebar: #16120e;
+  --ide-bg-activitybar: #16120e;
+  --ide-bg-sidebar: #1b1612;
+  --ide-bg-editor: #201a15;
+  --ide-bg-panel: #1d1813;
+  --ide-bg-statusbar: #16120e;
+  --ide-bg-tabs: #1b1612;
+  --ide-bg-tab-active: #201a15;
+  --ide-bg-widget: #2a221b;
+  --ide-bg-input: #241d17;
+  --ide-bg-hover: rgb(255 238 214 / 0.05);
+  --ide-bg-active: rgb(233 140 64 / 0.15);
+  --ide-bg-selection: rgb(233 140 64 / 0.26);
+
+  /* Text */
+  --ide-fg: #ebe0d2;
+  --ide-fg-muted: #b5a592;
+  --ide-fg-subtle: #806f5f;
+  --ide-fg-statusbar: #b5a592;
+
+  /* Lines */
+  --ide-line: #2d251e;
+  --ide-line-strong: #3e342a;
+
+  /* Accent */
+  --ide-accent: #e98c40;
+  --ide-accent-strong: #f39c55;
+  --ide-accent-text: #f2a868;
+  --ide-on-accent: #1d1207;
+  --ide-focus: #f2a868;
+
+  /* Status */
+  --ide-success: #a9c97e;
+  --ide-warning: #e6c26c;
+  --ide-error: #e7735f;
+  --ide-info: #84b3c7;
+
+  --ide-shadow-widget: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 238 214 / 0.06);
+
+  /* Syntax */
+  --shiki-foreground: #ebe0d2;
+  --shiki-background: transparent;
+  --shiki-token-keyword: #ef9250;
+  --shiki-token-string: #b9cc86;
+  --shiki-token-string-expression: #b9cc86;
+  --shiki-token-function: #e7c37e;
+  --shiki-token-constant: #d6a2d0;
+  --shiki-token-parameter: #f2a868;
+  --shiki-token-comment: #806f5f;
+  --shiki-token-punctuation: #a8998a;
+  --shiki-token-link: #f2a868;
+}
