@@ -1,4 +1,4 @@
-import { files, loaders, redirects, tree } from 'virtual:content'
+import { files, loaders, redirects, scmChangeCount, tree } from 'virtual:content'
 import type { FileContent, TreeNode, VfsFile } from './types'
 
 /**
@@ -10,6 +10,9 @@ const filesByPath = new Map(files.map((file) => [file.path, file]))
 const filesByRoute = new Map(files.map((file) => [file.route, file]))
 
 export const fileTree: readonly TreeNode[] = tree
+
+/** In-progress items in the Source Control view, shown as a badge on its icon. */
+export const SCM_CHANGE_COUNT = scmChangeCount
 export const allFiles: readonly VfsFile[] = files
 
 /** The file shown at `/`, and when nothing else is open. */

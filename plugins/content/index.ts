@@ -4,6 +4,12 @@ import { compileContent, type CompiledContent } from './compile.ts'
 
 const MANIFEST_ID = 'virtual:content'
 const FILE_ID_PREFIX = 'virtual:content/file/'
+/** Indexes for the sidebar views, each its own module so it loads with its view. */
+const INDEX_IDS = {
+  'virtual:content/search': (content: CompiledContent) => content.searchIndex,
+  'virtual:content/timeline': (content: CompiledContent) => content.timeline,
+  'virtual:content/skills': (content: CompiledContent) => content.skills,
+} as const
 const RESOLVED_PREFIX = '\0'
 
 /**
@@ -25,7 +31,9 @@ export function content(options: { dir: string }): Plugin {
     name: 'content',
 
     resolveId(id) {
-      if (id === MANIFEST_ID || id.startsWith(FILE_ID_PREFIX)) return RESOLVED_PREFIX + id
+      if (id === MANIFEST_ID || id in INDEX_IDS || id.startsWith(FILE_ID_PREFIX)) {
+        return RESOLVED_PREFIX + id
+      }
       return null
     },
 
@@ -34,6 +42,11 @@ export function content(options: { dir: string }): Plugin {
       const virtualId = id.slice(RESOLVED_PREFIX.length)
 
       if (virtualId === MANIFEST_ID) return manifestModule(await compile())
+
+      if (virtualId in INDEX_IDS) {
+        const data = INDEX_IDS[virtualId as keyof typeof INDEX_IDS](await compile())
+        return `export default JSON.parse(${JSON.stringify(JSON.stringify(data))})`
+      }
 
       if (virtualId.startsWith(FILE_ID_PREFIX)) {
         const { files } = await compile()
@@ -73,7 +86,7 @@ function fileModuleId(path: string): string {
   return path.replace(/[^a-zA-Z0-9]+/g, '-')
 }
 
-function manifestModule({ files, tree, redirects }: CompiledContent): string {
+function manifestModule({ files, tree, redirects, timeline }: CompiledContent): string {
   const loaders = files
     .map(
       ({ file }) =>
@@ -85,6 +98,8 @@ function manifestModule({ files, tree, redirects }: CompiledContent): string {
     `export const files = JSON.parse(${JSON.stringify(JSON.stringify(files.map(({ file }) => file)))})`,
     `export const tree = JSON.parse(${JSON.stringify(JSON.stringify(tree))})`,
     `export const redirects = ${JSON.stringify(redirects)}`,
+    // Shown as a badge on the Source Control icon, before its view has loaded.
+    `export const scmChangeCount = ${timeline.changes.length}`,
     `export const loaders = {\n${loaders}\n}`,
   ].join('\n')
 }

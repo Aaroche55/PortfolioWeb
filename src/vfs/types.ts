@@ -150,3 +150,60 @@ export interface FileContent {
   source: SourceContent | null
   preview: PreviewContent
 }
+
+/*
+ * Derived indexes. The compiler builds these from the content so the sidebar
+ * views need no work at runtime. Each one is a separate chunk, loaded with
+ * the view that uses it.
+ */
+
+/** The raw text of every text file, for the Search view. */
+export interface SearchIndexEntry {
+  path: string
+  lines: string[]
+}
+
+/** One entry in the Source Control view's history: a role, project or milestone. */
+export interface TimelineCommit {
+  /** A short, stable "commit hash". */
+  hash: string
+  /** The file the commit opens. */
+  path: string
+  kind: 'experience' | 'project' | 'education'
+  /** A conventional-commit style message, e.g. "feat(dell): join Dell Technologies…". */
+  message: string
+  /** `YYYY-MM`, used for ordering and relative dates. */
+  date: string
+  /** Human-readable dates, e.g. "Feb 2026 – Aug 2026" or "2024". */
+  dateLabel: string
+}
+
+/** An "uncommitted change": something in progress, like a degree being finished. */
+export interface TimelineChange {
+  status: 'M' | 'A'
+  path: string
+  label: string
+  detail: string
+}
+
+export interface Timeline {
+  commits: TimelineCommit[]
+  changes: TimelineChange[]
+}
+
+/** A skill, shown as an installed extension. */
+export interface SkillEntry {
+  /** The package.json key, e.g. `nvidia-isaac-lab`. */
+  id: string
+  /** Display name, e.g. "NVIDIA Isaac Lab". */
+  name: string
+  level: SkillLevel
+  /** Experience and project files tagged with this skill. */
+  usedIn: string[]
+}
+
+export interface SkillIndexGroup {
+  field: string
+  title: string
+  skills: SkillEntry[]
+}
