@@ -1,7 +1,8 @@
-import { icons, type IconName } from './icons'
+import { icons, type IconData, type IconName } from './icons'
 
 interface IconProps {
-  name: IconName
+  /** A registry name, or icon data imported directly (see icons.ts). */
+  name: IconName | IconData
   size?: number
   className?: string
   /** Accessible name. Leave out for decorative icons, which are hidden from screen readers. */
@@ -9,7 +10,7 @@ interface IconProps {
 }
 
 export function Icon({ name, size = 16, className, label }: IconProps) {
-  const { viewBox, body } = icons[name]
+  const { viewBox, body } = typeof name === 'string' ? icons[name] : name
   return (
     <svg
       width={size}
