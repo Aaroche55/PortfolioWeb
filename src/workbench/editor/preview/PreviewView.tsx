@@ -1,12 +1,15 @@
+import { lazy } from 'react'
 import type { PreviewContent, VfsFile } from '@/vfs/types'
-import { ContactPreview } from './ContactPreview'
-import { EducationPreview } from './EducationPreview'
 import { MarkdownPreview } from './MarkdownPreview'
-import { PdfPreview } from './PdfPreview'
-import { PublicationsPreview } from './PublicationsPreview'
-import { SkillsPreview } from './SkillsPreview'
+import { PREVIEW_LOADERS } from './previewLoaders'
 
-/** Picks the preview for a file's content type. */
+const EducationPreview = lazy(PREVIEW_LOADERS.education)
+const SkillsPreview = lazy(PREVIEW_LOADERS.skills)
+const PublicationsPreview = lazy(PREVIEW_LOADERS.publications)
+const ContactPreview = lazy(PREVIEW_LOADERS.contact)
+const PdfPreview = lazy(PREVIEW_LOADERS.pdf)
+
+/** Picks the preview for a file's content type. The editor pane's Suspense covers lazy loads. */
 export function PreviewView({ file, preview }: { file: VfsFile; preview: PreviewContent }) {
   switch (preview.view) {
     case 'markdown':
