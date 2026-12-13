@@ -1,16 +1,19 @@
-import { useRef } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 import { executeCommand } from '@/app/commands'
+import { loadTerminal } from '@/features/terminal/load'
 import { IconButton } from '@/components/IconButton'
 import { Sash } from '@/components/Sash'
 import { cx } from '@/lib/cx'
 import { PANEL_SIZE, useLayout, type PanelTabId } from '@/state/layout'
 import { CommandIds } from '../commandIds'
 
-const TABS: readonly { id: PanelTabId; title: string; placeholder: string }[] = [
+const TABS: readonly { id: PanelTabId; title: string; placeholder?: string }[] = [
   { id: 'problems', title: 'Problems', placeholder: 'No problems have been detected… yet.' },
   { id: 'output', title: 'Output', placeholder: 'Output from the contact form appears here.' },
-  { id: 'terminal', title: 'Terminal', placeholder: 'The terminal playground arrives in Phase 4.' },
+  { id: 'terminal', title: 'Terminal' },
 ]
+
+const Terminal = lazy(loadTerminal)
 
 /** Keep at least this much of the editor visible when the panel is dragged tall. */
 const EDITOR_MIN_HEIGHT = 120
@@ -64,6 +67,13 @@ export function Panel() {
         </div>
 
         <div className="flex items-center gap-0.5">
+          {active.id === 'terminal' && (
+            <IconButton
+              icon="trash"
+              label="Clear Terminal"
+              onClick={() => executeCommand(CommandIds.clearTerminal)}
+            />
+          )}
           <IconButton
             icon={maximized ? 'chevron-down' : 'chevron-up'}
             label={maximized ? 'Restore Panel Size' : 'Maximize Panel Size'}
@@ -73,12 +83,19 @@ export function Panel() {
         </div>
       </div>
 
-      <div
-        role="tabpanel"
-        aria-label={active.title}
-        className="min-h-0 flex-1 overflow-auto px-5 py-2"
-      >
-        <p className="font-mono text-[12px] text-fg-subtle">{active.placeholder}</p>
+      <div role="tabpanel" aria-label={active.title} className="min-h-0 flex-1">
+        {active.id === 'terminal' ? (
+          // The terminal's code loads with the panel, separately from the main bundle.
+          visible && (
+            <Suspense fallback={null}>
+              <Terminal />
+            </Suspense>
+          )
+        ) : (
+          <p className="h-full overflow-auto px-5 py-2 font-mono text-[12px] text-fg-subtle">
+            {active.placeholder}
+          </p>
+        )}
       </div>
 
       {!maximized && (
