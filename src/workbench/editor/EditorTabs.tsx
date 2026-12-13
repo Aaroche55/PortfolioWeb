@@ -7,14 +7,15 @@ import {
   type WheelEvent,
 } from 'react'
 import { executeCommand, getCommand } from '@/app/commands'
-import { FileIcon } from '@/components/FileIcon'
 import { Icon } from '@/components/Icon'
 import { IconButton } from '@/components/IconButton'
 import { cx } from '@/lib/cx'
 import { formatChord } from '@/lib/keys'
 import { selectActiveTab, useEditor, type EditorTab } from '@/state/editor'
-import { fileCapabilities, getFile, prefetchFile } from '@/vfs'
+import { describeInput } from '@/state/editorInputs'
+import { prefetchFile } from '@/vfs'
 import { CommandIds } from '../commandIds'
+import { EditorIcon } from './EditorIcon'
 
 export function EditorTabs() {
   const tabs = useEditor((state) => state.tabs)
@@ -116,7 +117,7 @@ function Tab({ tab, active, dropBefore, dropAfter, ...dragHandlers }: TabProps) 
   const openFile = useEditor((state) => state.openFile)
   const closeTab = useEditor((state) => state.closeTab)
   const pinTab = useEditor((state) => state.pinTab)
-  const file = getFile(tab.path)
+  const file = describeInput(tab.path)
   if (!file) return null
 
   return (
@@ -124,7 +125,7 @@ function Tab({ tab, active, dropBefore, dropAfter, ...dragHandlers }: TabProps) 
       role="tab"
       aria-selected={active}
       tabIndex={active ? 0 : -1}
-      title={file.path}
+      title={file.virtual ? file.title : file.path}
       draggable
       {...dragHandlers}
       onClick={() => openFile(tab.path)}
@@ -138,7 +139,7 @@ function Tab({ tab, active, dropBefore, dropAfter, ...dragHandlers }: TabProps) 
       onKeyDown={(event) => {
         if (event.key === 'Delete' || event.key === 'Backspace') closeTab(tab.path)
       }}
-      onPointerEnter={() => prefetchFile(tab.path)}
+      onPointerEnter={file.virtual ? undefined : () => prefetchFile(tab.path)}
       className={cx(
         'group relative flex h-full shrink-0 cursor-pointer items-center gap-1.5 border-r border-r-line pr-1.5 pl-3 outline-none',
         'focus-visible:outline focus-visible:-outline-offset-1 focus-visible:outline-focus',
@@ -157,7 +158,7 @@ function Tab({ tab, active, dropBefore, dropAfter, ...dragHandlers }: TabProps) 
           )}
         />
       )}
-      <FileIcon name={file.name} />
+      <EditorIcon path={tab.path} name={file.name} />
       <span className={cx('max-w-[180px] truncate', !tab.pinned && 'pr-0.5 italic')}>
         {file.name}
       </span>
@@ -182,14 +183,22 @@ function Tab({ tab, active, dropBefore, dropAfter, ...dragHandlers }: TabProps) 
 }
 
 function EditorActions({ tab }: { tab: EditorTab }) {
-  const file = getFile(tab.path)
+  const file = describeInput(tab.path)
   if (!file) return null
-  const { preview, source } = fileCapabilities(file)
+  const { preview, source } = file.capabilities
   const keybinding = getCommand(CommandIds.togglePreview)?.keybinding
   const shortcut = keybinding ? ` (${formatChord(keybinding)})` : ''
 
   return (
     <div className="flex items-center gap-0.5 border-b border-line px-2">
+      {tab.path === 'contact.sh' && (
+        <IconButton
+          icon="play"
+          label="Run contact.sh"
+          onClick={() => executeCommand(CommandIds.runContact)}
+          className="text-success hover:text-success"
+        />
+      )}
       {preview && source && (
         <IconButton
           icon={tab.mode === 'preview' ? 'code' : 'open-preview'}

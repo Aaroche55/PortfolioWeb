@@ -5,7 +5,9 @@ import { useTheme } from '@/state/theme'
 import { getTheme } from '@/themes/registry'
 import { getFile, PROFILE } from '@/vfs'
 import { openPath } from '@/workbench/editor/navigation'
+import { loadContactData, sendMessage, validateMessage } from '@/features/contact/send'
 import { Cmd, Columns, Err, ExternalLink, FileLink, Line, Muted } from '../output'
+import { ask } from '../prompt'
 import type { TerminalCommand } from './types'
 
 const PALETTE = [
@@ -234,31 +236,82 @@ export const portfolioCommands: TerminalCommand[] = [
   },
   {
     name: 'contact',
-    summary: 'How to get in touch',
+    summary: 'Get in touch, or send a message from here',
     group: 'Portfolio',
-    run: (context) => {
+    run: async (context) => {
       context.print(
-        <div>
-          <Columns
-            rows={[
-              ...PROFILE.links.map((link): [ReactNode, ReactNode] => [
-                <span className="text-accent-text">{link.label}</span>,
-                <ExternalLink href={link.url}>{link.url}</ExternalLink>,
-              ]),
-              ...(PROFILE.location
-                ? [
-                    [<span className="text-accent-text">Location</span>, PROFILE.location] as [
-                      ReactNode,
-                      ReactNode,
-                    ],
-                  ]
-                : []),
-            ]}
-          />
-          <Line className="mt-1">
-            To send a message, open <FileLink path="contact.sh">contact.sh</FileLink>.
+        <Columns
+          rows={[
+            ...PROFILE.links.map((link): [ReactNode, ReactNode] => [
+              <span className="text-accent-text">{link.label}</span>,
+              <ExternalLink href={link.url}>{link.url}</ExternalLink>,
+            ]),
+            ...(PROFILE.location
+              ? [
+                  [<span className="text-accent-text">Location</span>, PROFILE.location] as [
+                    ReactNode,
+                    ReactNode,
+                  ],
+                ]
+              : []),
+          ]}
+        />,
+      )
+
+      const wantsToSend = await ask('Send Aaron a message from here? [y/N] ')
+      if (!wantsToSend || !/^y(es)?$/i.test(wantsToSend)) {
+        context.print(
+          <Line className="text-fg-muted">
+            No problem. You can also fill in <FileLink path="contact.sh">contact.sh</FileLink>.
+          </Line>,
+        )
+        return
+      }
+
+      const data = await loadContactData()
+      const name = await ask('Your name: ')
+      if (name === null) return
+      const email = await ask('Your email: ')
+      if (email === null) return
+      const topic = data.topics.length
+        ? await ask(`Topic (${data.topics.join(' / ')}) [general]: `)
+        : 'general'
+      if (topic === null) return
+      const message = await ask('Message: ')
+      if (message === null) return
+
+      const values = {
+        name,
+        email,
+        topic: topic || 'general',
+        message,
+        website: '',
+      }
+      const problems = validateMessage(values, data)
+      if (problems.length) {
+        context.print(
+          <div>
+            {problems.map((problem) => (
+              <Err key={problem.code}>✗ {problem.message}</Err>
+            ))}
+            <Line className="text-fg-muted">
+              Message not sent. Run <Cmd>contact</Cmd> to try again.
+            </Line>
+          </div>,
+        )
+        return
+      }
+
+      context.print(<Line className="text-fg-muted">Sending…</Line>)
+      const sent = await sendMessage(values, data)
+      context.print(
+        sent ? (
+          <Line className="text-success">
+            ✓ Message sent. Thanks, {values.name.trim()}! Aaron will be in touch.
           </Line>
-        </div>,
+        ) : (
+          <Err>✗ The message couldn't be sent. The Output panel has the details.</Err>
+        ),
       )
     },
   },

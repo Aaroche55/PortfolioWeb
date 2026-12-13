@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
 export type TerminalEntry =
-  | { id: number; kind: 'command'; cwd: string; text: string; vim: boolean }
+  | { id: number; kind: 'command'; cwd: string; text: string; vim: boolean; question?: string }
   | { id: number; kind: 'output'; node: ReactNode }
 
 /** Keep the scrollback bounded, like a real terminal. */
@@ -23,9 +23,12 @@ interface TerminalState {
   greeted: boolean
   /** Bumped to ask the terminal input to take focus. */
   focusRequest: number
+  /** A question a command is waiting on, shown in place of the prompt. */
+  question: string | null
 
   print: (node: ReactNode) => void
   echo: (text: string) => void
+  setQuestion: (question: string | null) => void
   clear: () => void
   setCwd: (cwd: string) => void
   setMode: (mode: TerminalState['mode']) => void
@@ -47,6 +50,7 @@ export const useTerminal = create<TerminalState>()(
       busy: false,
       greeted: false,
       focusRequest: 0,
+      question: null,
 
       print: (node) =>
         set((state) => ({
@@ -64,9 +68,11 @@ export const useTerminal = create<TerminalState>()(
               cwd: state.cwd,
               text,
               vim: state.mode === 'vim',
+              question: state.question ?? undefined,
             },
           ].slice(-MAX_ENTRIES),
         })),
+      setQuestion: (question) => set({ question }),
       clear: () => set({ entries: [] }),
       setCwd: (cwd) => set({ cwd }),
       setMode: (mode) => set({ mode }),

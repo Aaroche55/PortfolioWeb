@@ -2,6 +2,7 @@ import { memo, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent 
 import { SITE } from '@/app/site'
 import { displayPath } from './fs'
 import { Cmd, Line, Muted } from './output'
+import { cancelQuestion } from './prompt'
 import { complete, runCommandLine } from './run'
 import { useTerminal, type TerminalEntry } from './state'
 
@@ -24,7 +25,11 @@ const Entry = memo(function Entry({ entry }: { entry: TerminalEntry }) {
   if (entry.kind === 'output') return <>{entry.node}</>
   return (
     <Line>
-      <Prompt cwd={entry.cwd} vim={entry.vim} />
+      {entry.question ? (
+        <span className="text-warning">{entry.question}</span>
+      ) : (
+        <Prompt cwd={entry.cwd} vim={entry.vim} />
+      )}
       {entry.text}
     </Line>
   )
@@ -53,6 +58,7 @@ export function Terminal() {
   const mode = useTerminal((state) => state.mode)
   const busy = useTerminal((state) => state.busy)
   const focusRequest = useTerminal((state) => state.focusRequest)
+  const question = useTerminal((state) => state.question)
   const [input, setInput] = useState('')
   // Position while browsing history with ↑/↓, and the line typed before browsing.
   const [historyIndex, setHistoryIndex] = useState<number | null>(null)
@@ -124,13 +130,13 @@ export function Terminal() {
     } else if (event.key === 'ArrowDown') {
       browseHistory(1)
     } else if (event.key === 'Tab') {
-      if (mode === 'shell') setInput(complete(input, cwd))
+      if (mode === 'shell' && !question) setInput(complete(input, cwd))
     } else if (event.ctrlKey && event.key === 'l') {
       clear()
     } else if (event.ctrlKey && event.key === 'c') {
       if (window.getSelection()?.toString()) return // Let Ctrl+C copy a selection.
-      echo(`${input}^C`)
       setInput('')
+      if (!cancelQuestion()) echo(`${input}^C`)
     } else if (event.ctrlKey && event.key === 'u') {
       setInput('')
     } else if (event.key === 'Escape' && mode === 'vim') {
@@ -160,7 +166,11 @@ export function Terminal() {
       </div>
       {!busy && (
         <div className="flex">
-          <Prompt cwd={cwd} vim={mode === 'vim'} />
+          {question ? (
+            <span className="shrink-0 whitespace-pre text-warning">{question}</span>
+          ) : (
+            <Prompt cwd={cwd} vim={mode === 'vim'} />
+          )}
           <input
             ref={inputRef}
             value={input}

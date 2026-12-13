@@ -4,6 +4,7 @@ import { findCommand, TERMINAL_COMMANDS, VISIBLE_NAMES } from './commands'
 import type { TerminalContext } from './commands/types'
 import { childrenOf, resolvePath } from './fs'
 import { Cmd, Err, Line, Muted } from './output'
+import { answerQuestion } from './prompt'
 import { useTerminal } from './state'
 
 /** Splits a command line into words, keeping quoted text together. */
@@ -53,6 +54,8 @@ export async function runCommandLine(input: string): Promise<void> {
   const store = useTerminal.getState()
   const line = input.trim()
   store.echo(input)
+
+  if (answerQuestion(line)) return
 
   if (store.mode === 'vim') {
     runVim(line)
