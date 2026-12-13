@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+/* Themes: one file per theme, registered in src/themes/registry.ts. */
+@import '../themes/amethyst.css';
+@import '../themes/daylight.css';
+
+/* Only semantic colours are available, so every utility follows the theme. */
+@theme {
+  --color-*: initial;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-2xs: 11px;
+  --text-2xs--line-height: 16px;
+  --text-ui: 13px;
+  --text-ui--line-height: 20px;
+}
+
+@theme inline {
+  --color-titlebar: var(--ide-bg-titlebar);
+  --color-activitybar: var(--ide-bg-activitybar);
+  --color-sidebar: var(--ide-bg-sidebar);
+  --color-editor: var(--ide-bg-editor);
+  --color-panel: var(--ide-bg-panel);
+  --color-statusbar: var(--ide-bg-statusbar);
+  --color-tabs: var(--ide-bg-tabs);
+  --color-tab-active: var(--ide-bg-tab-active);
+  --color-widget: var(--ide-bg-widget);
+  --color-input: var(--ide-bg-input);
+  --color-hover: var(--ide-bg-hover);
+  --color-active: var(--ide-bg-active);
+  --color-selection: var(--ide-bg-selection);
+
+  --color-fg: var(--ide-fg);
+  --color-fg-muted: var(--ide-fg-muted);
+  --color-fg-subtle: var(--ide-fg-subtle);
+  --color-fg-statusbar: var(--ide-fg-statusbar);
+
+  --color-line: var(--ide-line);
+  --color-line-strong: var(--ide-line-strong);
+
+  --color-accent: var(--ide-accent);
+  --color-accent-strong: var(--ide-accent-strong);
+  --color-accent-text: var(--ide-accent-text);
+  --color-on-accent: var(--ide-on-accent);
+  --color-focus: var(--ide-focus);
+
+  --color-success: var(--ide-success);
+  --color-warning: var(--ide-warning);
+  --color-error: var(--ide-error);
+  --color-info: var(--ide-info);
+
+  --shadow-widget: var(--ide-shadow-widget);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: var(--ide-bg-editor);
+    color: var(--ide-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--ide-bg-selection);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--ide-focus);
+    outline-offset: -1px;
+  }
+
+  /* Thin, theme-aware scrollbars, like the editor's own. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ide-line-strong) transparent;
+  }
+
+  /* Set for a single frame while the theme changes (see src/state/theme.ts). */
+  :root[data-theme-switching] *,
+  :root[data-theme-switching] *::before,
+  :root[data-theme-switching] *::after {
+    transition: none !important;
+  }
+
+  /* Keep the resize cursor and block text selection for the whole drag. */
+  :root[data-resizing='vertical'],
+  :root[data-resizing='vertical'] * {
+    cursor: ew-resize !important;
+    user-select: none !important;
+  }
+  :root[data-resizing='horizontal'],
+  :root[data-resizing='horizontal'] * {
+    cursor: ns-resize !important;
+    user-select: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

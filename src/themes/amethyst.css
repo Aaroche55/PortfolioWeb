@@ -1,0 +1,59 @@
+/* Amethyst: the default theme. Deep violet-black with a purple accent.
+   The :root fallback means an unknown theme id still renders correctly. */
+:root,
+:root[data-theme='amethyst'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ide-bg-titlebar: #0e0c14;
+  --ide-bg-activitybar: #0e0c14;
+  --ide-bg-sidebar: #13111a;
+  --ide-bg-editor: #18161f;
+  --ide-bg-panel: #15131c;
+  --ide-bg-statusbar: #0e0c14;
+  --ide-bg-tabs: #13111a;
+  --ide-bg-tab-active: #18161f;
+  --ide-bg-widget: #201d2a;
+  --ide-bg-input: #1b1823;
+  --ide-bg-hover: rgb(255 255 255 / 0.055);
+  --ide-bg-active: rgb(167 139 250 / 0.14);
+  --ide-bg-selection: rgb(139 92 246 / 0.3);
+
+  /* Text */
+  --ide-fg: #e8e4f2;
+  --ide-fg-muted: #a59eb8;
+  --ide-fg-subtle: #6c6581;
+  --ide-fg-statusbar: #a59eb8;
+
+  /* Lines */
+  --ide-line: #25212f;
+  --ide-line-strong: #38324a;
+
+  /* Accent */
+  --ide-accent: #8b5cf6;
+  --ide-accent-strong: #9d74ff;
+  --ide-accent-text: #b9a0ff;
+  --ide-on-accent: #ffffff;
+  --ide-focus: #a78bfa;
+
+  /* Status */
+  --ide-success: #5fd4a0;
+  --ide-warning: #f2c66d;
+  --ide-error: #ff6b8b;
+  --ide-info: #6cb6ff;
+
+  --ide-shadow-widget: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06);
+
+  /* Syntax (Shiki CSS-variables theme) */
+  --shiki-foreground: #e8e4f2;
+  --shiki-background: transparent;
+  --shiki-token-keyword: #c79bff;
+  --shiki-token-string: #9fe0b5;
+  --shiki-token-string-expression: #9fe0b5;
+  --shiki-token-function: #84b4ff;
+  --shiki-token-constant: #ffb48a;
+  --shiki-token-parameter: #f5a9d0;
+  --shiki-token-comment: #6c6581;
+  --shiki-token-punctuation: #9b94ae;
+  --shiki-token-link: #b9a0ff;
+}
