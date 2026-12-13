@@ -34,7 +34,7 @@ export function StatusBar() {
         <StatusItem
           icon="paintcan"
           title="Change color theme"
-          onClick={() => executeCommand(CommandIds.nextTheme)}
+          onClick={() => executeCommand(CommandIds.selectTheme)}
         >
           {getTheme(themeId).label}
         </StatusItem>
