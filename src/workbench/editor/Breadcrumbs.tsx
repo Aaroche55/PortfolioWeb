@@ -1,18 +1,24 @@
 import { Fragment } from 'react'
-import { FileIcon } from '@/components/FileIcon'
 import { Icon } from '@/components/Icon'
-import { getFile, parentFolders } from '@/vfs'
+import { describeInput } from '@/state/editorInputs'
+import { parentFolders } from '@/vfs'
+import { EditorIcon } from './EditorIcon'
 import { revealFolder } from './navigation'
 
 /** `portfolio › experience › dell.md`. Folder segments reveal that folder in the Explorer. */
 export function Breadcrumbs({ path }: { path: string }) {
-  const file = getFile(path)
+  const file = describeInput(path)
   if (!file) return null
 
-  const segments: { label: string; folder: string | null }[] = [
-    { label: 'portfolio', folder: null },
-    ...parentFolders(path).map((folder) => ({ label: folder.split('/').pop() ?? folder, folder })),
-  ]
+  const segments: { label: string; folder: string | null }[] = file.virtual
+    ? []
+    : [
+        { label: 'portfolio', folder: null },
+        ...parentFolders(path).map((folder) => ({
+          label: folder.split('/').pop() ?? folder,
+          folder,
+        })),
+      ]
 
   return (
     <nav
@@ -32,7 +38,7 @@ export function Breadcrumbs({ path }: { path: string }) {
         </Fragment>
       ))}
       <span className="flex items-center gap-1 px-1 text-fg-muted" aria-current="page">
-        <FileIcon name={file.name} className="size-3.5" />
+        <EditorIcon path={path} name={file.name} className="size-3.5" />
         {file.name}
       </span>
     </nav>

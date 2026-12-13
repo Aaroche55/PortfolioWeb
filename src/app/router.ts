@@ -1,6 +1,8 @@
+import { useOnboarding } from '@/features/onboarding/state'
 import { useEditor } from '@/state/editor'
+import { describeInput, resolveVirtualRoute, WELCOME_PATH } from '@/state/editorInputs'
 import { useExplorer } from '@/state/explorer'
-import { getFile, HOME_PATH, loadFile, resolveRoute } from '@/vfs'
+import { HOME_PATH, loadFile, resolveRoute } from '@/vfs'
 
 const SITE_NAME = 'Aaron Roche'
 const HOME_TITLE = 'Aaron Roche: Software Engineer & Researcher'
@@ -15,6 +17,10 @@ const HOME_TITLE = 'Aaron Roche: Software Engineer & Researcher'
  */
 export function installRouter(): () => void {
   openFromLocation()
+  // Arriving at `/` (rather than a shared link) shows the Welcome tab, unless turned off.
+  if (window.location.pathname === '/' && useOnboarding.getState().showOnStartup) {
+    useEditor.getState().openFile(WELCOME_PATH, { pinned: true })
+  }
   syncLocation('replace')
 
   let handlingPopState = false
@@ -39,21 +45,25 @@ export function installRouter(): () => void {
 }
 
 function openFromLocation() {
-  const file = resolveRoute(window.location.pathname) ?? getFile(HOME_PATH)
-  if (!file) return
+  const virtual = resolveVirtualRoute(window.location.pathname)
+  if (virtual) {
+    useEditor.getState().openFile(virtual, { pinned: true })
+    return
+  }
+  const path = resolveRoute(window.location.pathname)?.path ?? HOME_PATH
   // Start fetching straight away, in parallel with the first render.
-  void loadFile(file.path).catch(() => {})
-  useEditor.getState().openFile(file.path, { pinned: true })
-  useExplorer.getState().reveal(file.path)
+  void loadFile(path).catch(() => {})
+  useEditor.getState().openFile(path, { pinned: true })
+  useExplorer.getState().reveal(path)
 }
 
 function syncLocation(mode: 'push' | 'replace' | 'none') {
   const { activePath } = useEditor.getState()
-  const file = activePath ? getFile(activePath) : undefined
+  const input = activePath ? describeInput(activePath) : undefined
 
-  document.title = !file || file.path === HOME_PATH ? HOME_TITLE : `${file.title} · ${SITE_NAME}`
+  document.title = !input || input.path === HOME_PATH ? HOME_TITLE : `${input.title} · ${SITE_NAME}`
 
-  const url = file?.route ?? '/'
+  const url = input?.route ?? '/'
   if (mode === 'none' || url === window.location.pathname) return
   if (mode === 'push') window.history.pushState(null, '', url)
   else window.history.replaceState(null, '', url)

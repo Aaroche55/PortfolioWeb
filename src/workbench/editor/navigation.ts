@@ -25,7 +25,11 @@ export function revealFolder(path: string | null): void {
  */
 export function installAutoReveal(): () => void {
   return useEditor.subscribe((state, previous) => {
-    if (state.activePath && state.activePath !== previous.activePath) {
+    if (
+      state.activePath &&
+      state.activePath !== previous.activePath &&
+      !state.activePath.startsWith('@')
+    ) {
       useExplorer.getState().reveal(state.activePath)
     }
   })

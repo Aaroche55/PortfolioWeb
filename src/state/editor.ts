@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { fileCapabilities, getFile } from '@/vfs'
+import { describeInput } from './editorInputs'
 
 export type EditorMode = 'preview' | 'source'
 
@@ -41,8 +41,7 @@ interface EditorActions {
 }
 
 function defaultMode(path: string): EditorMode {
-  const file = getFile(path)
-  return file && fileCapabilities(file).preview ? 'preview' : 'source'
+  return describeInput(path)?.capabilities.preview ? 'preview' : 'source'
 }
 
 function touch(recent: string[], path: string): string[] {
@@ -57,7 +56,7 @@ export const useEditor = create<EditorState & EditorActions>()(
       recent: [],
 
       openFile: (path, { pinned = false, mode } = {}) => {
-        if (!getFile(path)) return
+        if (!describeInput(path)) return
         set((state) => {
           const existing = state.tabs.find((tab) => tab.path === path)
           if (existing) {
@@ -120,8 +119,7 @@ export const useEditor = create<EditorState & EditorActions>()(
         }),
 
       setMode: (path, mode) => {
-        const file = getFile(path)
-        if (!file || !fileCapabilities(file)[mode]) return
+        if (!describeInput(path)?.capabilities[mode]) return
         set((state) => ({
           tabs: state.tabs.map((tab) => (tab.path === path ? { ...tab, mode } : tab)),
         }))
@@ -147,7 +145,7 @@ export const useEditor = create<EditorState & EditorActions>()(
       // Drop tabs for files that no longer exist after a content change.
       merge: (persisted, current) => {
         const saved = persisted as Partial<EditorState> | undefined
-        const tabs = (saved?.tabs ?? []).filter((tab) => getFile(tab.path))
+        const tabs = (saved?.tabs ?? []).filter((tab) => describeInput(tab.path))
         const open = new Set(tabs.map((tab) => tab.path))
         const activePath = saved?.activePath && open.has(saved.activePath) ? saved.activePath : null
         const recent = (saved?.recent ?? []).filter((path) => open.has(path))

@@ -1,14 +1,27 @@
-import { Suspense, use } from 'react'
+import { lazy, Suspense, use } from 'react'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { Icon } from '@/components/Icon'
 import type { EditorTab } from '@/state/editor'
+import { WELCOME_PATH } from '@/state/editorInputs'
 import { getFile, loadFile } from '@/vfs'
 import type { VfsFile } from '@/vfs/types'
 import { PreviewView } from './preview/PreviewView'
 import { SourceView } from './source/SourceView'
 
-/** Shows the active tab's file, as a preview or as source. */
+const WelcomePage = lazy(() =>
+  import('./welcome/WelcomePage').then((module) => ({ default: module.WelcomePage })),
+)
+
+/** Shows the active tab: a file (as a preview or as source), or a page like Welcome. */
 export function EditorPane({ tab }: { tab: EditorTab }) {
+  if (tab.path === WELCOME_PATH) {
+    return (
+      <Suspense fallback={<Loading />}>
+        <WelcomePage />
+      </Suspense>
+    )
+  }
+
   const file = getFile(tab.path)
   if (!file) return null
 
