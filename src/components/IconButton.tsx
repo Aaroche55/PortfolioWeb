@@ -1,10 +1,10 @@
 import type { ButtonHTMLAttributes } from 'react'
 import { cx } from '@/lib/cx'
 import { Icon } from './Icon'
-import type { IconName } from './icons'
+import type { IconData, IconName } from './icons'
 
 interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
-  icon: IconName
+  icon: IconName | IconData
   /** Used as the accessible name and the tooltip. */
   label: string
   iconSize?: number
