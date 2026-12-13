@@ -21,8 +21,24 @@ export function codicons(): Plugin {
       const viewBox = match?.[1] ? /viewBox="([^"]+)"/.exec(match[1])?.[1] : undefined
       if (!match?.[2] || !viewBox) this.error(`Unexpected codicon SVG format: ${file}`)
 
-      const body = match[2].replace(/\s+/g, ' ').trim()
+      const body = minifyPaths(match[2].replace(/\s+/g, ' ').trim())
       return `export default ${JSON.stringify({ viewBox, body })}`
     },
   }
+}
+
+/**
+ * Rounds path coordinates. Codicons are drawn on a 16-unit grid and shown at
+ * 14 to 24px, so one decimal place is visually identical and roughly halves
+ * the icon payload. Relative commands accumulate rounding error, so paths that
+ * use them keep two decimal places.
+ */
+function minifyPaths(svg: string): string {
+  return svg.replace(/ d="([^"]+)"/g, (_, path: string) => {
+    const precision = /[mlhvcsqta]/.test(path) ? 2 : 1
+    const rounded = path.replace(/-?\d*\.\d+/g, (number) =>
+      String(Number(Number(number).toFixed(precision))),
+    )
+    return ` d="${rounded}"`
+  })
 }
