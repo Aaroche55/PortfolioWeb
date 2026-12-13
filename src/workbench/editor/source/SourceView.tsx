@@ -1,4 +1,5 @@
 import { useEffect, type CSSProperties } from 'react'
+import { useSearchHighlights } from '@/features/search/highlights'
 import { useScrollMemory } from '@/hooks/useScrollMemory'
 import { useCursor } from '@/state/cursor'
 import type { SourceContent, VfsFile } from '@/vfs/types'
@@ -41,6 +42,7 @@ function caretPosition(container: HTMLElement): { line: number; column: number }
 
 export function SourceView({ file, source }: { file: VfsFile; source: SourceContent }) {
   const scrollRef = useScrollMemory<HTMLDivElement>(`${file.path}:source`)
+  useSearchHighlights(scrollRef, { path: file.path, kind: 'source' })
   const setPosition = useCursor((state) => state.setPosition)
   const html = renderLines(source.lines)
   const gutterDigits = String(source.lines.length).length

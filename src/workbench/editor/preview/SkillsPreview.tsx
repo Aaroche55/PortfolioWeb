@@ -9,7 +9,7 @@ const LEVELS: readonly SkillLevel[] = ['familiar', 'proficient', 'advanced']
 /** package.json, shown like a package's registry page. */
 export function SkillsPreview({ path, data }: { path: string; data: SkillsData }) {
   return (
-    <PreviewFrame scrollKey={`${path}:preview`}>
+    <PreviewFrame path={path}>
       <header className="border-b border-line pb-7">
         <Eyebrow>Skills</Eyebrow>
         <div className="flex flex-wrap items-center gap-3">
