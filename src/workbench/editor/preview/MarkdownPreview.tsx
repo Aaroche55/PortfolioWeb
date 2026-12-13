@@ -18,7 +18,7 @@ export function MarkdownPreview({ file, html }: { file: VfsFile; html: string })
   }
 
   return (
-    <PreviewFrame scrollKey={`${file.path}:preview`}>
+    <PreviewFrame path={file.path}>
       {file.meta && <DocHeader meta={file.meta} />}
       <div
         className="markdown"

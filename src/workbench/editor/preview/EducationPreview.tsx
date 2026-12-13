@@ -5,7 +5,7 @@ import { Badge, Eyebrow, MetaItem, SectionHeading, Title } from './ui'
 
 export function EducationPreview({ path, data }: { path: string; data: EducationData }) {
   return (
-    <PreviewFrame scrollKey={`${path}:preview`}>
+    <PreviewFrame path={path}>
       {data.degrees.map((degree) => (
         <section key={`${degree.institution}-${degree.start}`} className="mb-14 last:mb-0">
           <header className="border-b border-line pb-7">

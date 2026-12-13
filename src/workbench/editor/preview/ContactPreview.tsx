@@ -7,7 +7,7 @@ import { Eyebrow, MetaItem, Title } from './ui'
 // The runnable contact form replaces the placeholder below in Phase 5.
 export function ContactPreview({ path, data }: { path: string; data: ContactData }) {
   return (
-    <PreviewFrame scrollKey={`${path}:preview`}>
+    <PreviewFrame path={path}>
       <header className="mb-8 border-b border-line pb-7">
         <Eyebrow>Contact</Eyebrow>
         <Title>Get in touch</Title>

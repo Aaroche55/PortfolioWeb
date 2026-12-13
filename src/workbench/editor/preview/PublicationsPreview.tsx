@@ -5,7 +5,7 @@ import { Badge, Eyebrow, Title } from './ui'
 
 export function PublicationsPreview({ path, entries }: { path: string; entries: Publication[] }) {
   return (
-    <PreviewFrame scrollKey={`${path}:preview`}>
+    <PreviewFrame path={path}>
       <header className="mb-8 border-b border-line pb-7">
         <Eyebrow>Publications</Eyebrow>
         <Title>Press & media</Title>

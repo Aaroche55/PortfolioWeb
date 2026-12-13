@@ -212,3 +212,11 @@
 .markdown[data-variant='readme'] > h1:first-child + p strong {
   color: var(--ide-fg);
 }
+
+/* Search matches in the open editor (see src/features/search/highlights.ts). */
+::highlight(search-match) {
+  background-color: color-mix(in srgb, var(--ide-warning) 28%, transparent);
+}
+::highlight(search-current) {
+  background-color: color-mix(in srgb, var(--ide-warning) 60%, transparent);
+}
