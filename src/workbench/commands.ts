@@ -1,4 +1,5 @@
 import { registerCommands } from '@/app/commands'
+import { useSearch } from '@/features/search/state'
 import { useLayout } from '@/state/layout'
 import { useTheme } from '@/state/theme'
 import { CommandIds } from './commandIds'
@@ -40,7 +41,16 @@ export function registerWorkbenchCommands(): () => void {
       title: 'Show Search',
       category: 'View',
       keybinding: 'mod+shift+f',
-      run: () => layout().openView('search'),
+      run: () => {
+        layout().openView('search')
+        useSearch.getState().requestFocus()
+      },
+    },
+    {
+      id: CommandIds.clearSearch,
+      title: 'Clear Search Results',
+      category: 'Search',
+      run: () => useSearch.getState().clear(),
     },
     {
       id: CommandIds.showSourceControl,
