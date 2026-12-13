@@ -1,14 +1,114 @@
-import { registerCommands } from '@/app/commands'
+import { registerCommands, type Command } from '@/app/commands'
+import { SITE } from '@/app/site'
+import { usePalette } from '@/features/palette/state'
 import { useSearch } from '@/features/search/state'
+import { useTerminal } from '@/features/terminal/state'
 import { useLayout } from '@/state/layout'
 import { useTheme } from '@/state/theme'
+import { getFile, PROFILE } from '@/vfs'
 import { CommandIds } from './commandIds'
+import { openPath } from './editor/navigation'
 
 const layout = () => useLayout.getState()
+const palette = () => usePalette.getState()
+
+const CV_PATH = 'cv.pdf'
+
+function openExternal(url: string) {
+  window.open(url, '_blank', 'noopener,noreferrer')
+}
+
+function focusTerminal() {
+  layout().openPanelTab('terminal')
+  useTerminal.getState().requestFocus()
+}
+
+/** Commands that only exist when there's something for them to do. */
+function optionalCommands(): Command[] {
+  const commands: Command[] = PROFILE.links.map((link) => ({
+    id: `${CommandIds.openLink}.${link.label.toLowerCase()}`,
+    title: `Open ${link.label}`,
+    category: 'Help',
+    run: () => openExternal(link.url),
+  }))
+  if (getFile(CV_PATH)) {
+    commands.push({
+      id: CommandIds.openCv,
+      title: 'Open CV',
+      category: 'File',
+      run: () => openPath(CV_PATH),
+    })
+  }
+  return commands
+}
 
 /** Registers the layout and preferences commands. Returns an unregister function. */
 export function registerWorkbenchCommands(): () => void {
   return registerCommands([
+    {
+      id: CommandIds.showCommands,
+      title: 'Show All Commands',
+      category: 'View',
+      keybinding: 'mod+shift+p',
+      run: () => palette().show('>'),
+    },
+    {
+      id: CommandIds.quickOpen,
+      title: 'Go to File…',
+      category: 'Go',
+      keybinding: 'mod+p',
+      run: () => palette().show(''),
+    },
+    {
+      id: CommandIds.gotoLine,
+      title: 'Go to Line…',
+      category: 'Go',
+      keybinding: 'ctrl+g',
+      run: () => palette().show(':'),
+    },
+    {
+      id: CommandIds.selectTheme,
+      title: 'Color Theme',
+      category: 'Preferences',
+      run: () => palette().show('', 'theme'),
+    },
+    {
+      id: CommandIds.goBack,
+      title: 'Go Back',
+      category: 'Go',
+      run: () => window.history.back(),
+    },
+    {
+      id: CommandIds.goForward,
+      title: 'Go Forward',
+      category: 'Go',
+      run: () => window.history.forward(),
+    },
+    {
+      id: CommandIds.focusTerminal,
+      title: 'Focus Terminal',
+      category: 'Terminal',
+      run: focusTerminal,
+    },
+    {
+      id: CommandIds.clearTerminal,
+      title: 'Clear Terminal',
+      category: 'Terminal',
+      run: () => useTerminal.getState().clear(),
+    },
+    {
+      id: CommandIds.openContact,
+      title: 'Contact Aaron',
+      category: 'Help',
+      run: () => openPath('contact.sh'),
+    },
+    {
+      id: CommandIds.viewSource,
+      title: 'View Source on GitHub',
+      category: 'Help',
+      run: () => openExternal(SITE.repositoryUrl),
+    },
+    ...optionalCommands(),
     {
       id: CommandIds.toggleSidebar,
       title: 'Toggle Primary Side Bar',
@@ -71,7 +171,11 @@ export function registerWorkbenchCommands(): () => void {
       title: 'Toggle Terminal',
       category: 'Terminal',
       keybinding: 'ctrl+`',
-      run: () => layout().togglePanelTab('terminal'),
+      run: () => {
+        const { panelVisible, panelTab, togglePanel } = layout()
+        if (panelVisible && panelTab === 'terminal') togglePanel(false)
+        else focusTerminal()
+      },
     },
     {
       id: CommandIds.nextTheme,

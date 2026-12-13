@@ -6,6 +6,7 @@ import '@/styles/index.css'
 import { App } from '@/app/App'
 import { installKeybindings } from '@/app/keybindings'
 import { installRouter } from '@/app/router'
+import { preloadPalette } from '@/features/palette/load'
 import { prefetchAllWhenIdle } from '@/vfs'
 import { registerWorkbenchCommands } from '@/workbench/commands'
 import { registerEditorCommands } from '@/workbench/editor/commands'
@@ -29,3 +30,4 @@ createRoot(document.getElementById('root')!).render(
 
 prefetchAllWhenIdle()
 preloadSidebarViewsWhenIdle()
+if ('requestIdleCallback' in window) window.requestIdleCallback(preloadPalette, { timeout: 5000 })
