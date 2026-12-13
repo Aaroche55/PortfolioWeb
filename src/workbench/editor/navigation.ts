@@ -25,6 +25,10 @@ export function revealFolder(path: string | null): void {
  */
 export function installAutoReveal(): () => void {
   return useEditor.subscribe((state, previous) => {
+    const layout = useLayout.getState()
+    if (state.activePath !== previous.activePath && layout.viewport !== 'desktop') {
+      layout.toggleSidebar(false)
+    }
     if (
       state.activePath &&
       state.activePath !== previous.activePath &&

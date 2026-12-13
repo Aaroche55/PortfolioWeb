@@ -16,9 +16,12 @@ export type MenuEntry =
   | { type: 'action'; label: string; run: () => void; keybinding?: KeyChord }
   | { type: 'link'; label: string; href: string }
   | { type: 'separator' }
+  /** A small label above a group of items. */
+  | { type: 'heading'; label: string }
 
 interface ResolvedItem {
   label: string
+  heading?: boolean
   keybinding?: KeyChord
   href?: string
   run?: () => void
@@ -28,6 +31,7 @@ interface ResolvedItem {
 function resolve(entries: readonly MenuEntry[]): (ResolvedItem | 'separator')[] {
   const items = entries.flatMap((entry): (ResolvedItem | 'separator')[] => {
     if (entry.type === 'separator') return ['separator']
+    if (entry.type === 'heading') return [{ label: entry.label, heading: true }]
     if (entry.type === 'link') return [{ label: entry.label, href: entry.href }]
     if (entry.type === 'action') return [entry]
     const command = getCommand(entry.command)
@@ -157,11 +161,19 @@ export function MenuPopup({
       aria-label={label}
       onKeyDown={handleKeyDown}
       style={position}
-      className="fixed z-50 min-w-[230px] animate-[menu-in_100ms_ease-out] rounded-lg border border-line-strong bg-widget p-1 text-[13px] shadow-widget select-none"
+      className="fixed z-50 max-h-[calc(100dvh-16px)] min-w-[230px] animate-[menu-in_100ms_ease-out] overflow-y-auto rounded-lg border border-line-strong bg-widget p-1 text-[13px] shadow-widget select-none"
     >
       {items.map((item, index) =>
         item === 'separator' ? (
           <div key={`separator-${index}`} role="separator" className="mx-2 my-1 h-px bg-line" />
+        ) : item.heading ? (
+          <div
+            key={`heading-${item.label}`}
+            role="presentation"
+            className="px-2.5 pt-2 pb-1 text-[11px] font-semibold tracking-[0.06em] text-fg-subtle uppercase"
+          >
+            {item.label}
+          </div>
         ) : (
           <MenuItem key={item.label} item={item} onClose={onClose} />
         ),
@@ -172,7 +184,7 @@ export function MenuPopup({
 
 function MenuItem({ item, onClose }: { item: ResolvedItem; onClose: MenuPopupProps['onClose'] }) {
   const className = cx(
-    'flex h-7 w-full items-center gap-6 rounded-md px-2.5 text-left text-fg outline-none',
+    'flex h-7 w-full items-center gap-6 rounded-md px-2.5 text-left text-fg outline-none pointer-coarse:h-10',
     'hover:bg-accent/20 focus-visible:bg-accent/20',
   )
   const content = (
