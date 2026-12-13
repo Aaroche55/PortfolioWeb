@@ -1,0 +1,152 @@
+/**
+ * Types shared by the build-time content compiler (plugins/content) and the
+ * runtime virtual file system. Everything here is plain, serialisable data.
+ */
+
+/** How a file is previewed. `source` means the file has no preview. */
+export type FileView =
+  'markdown' | 'education' | 'skills' | 'publications' | 'contact' | 'pdf' | 'source'
+
+export interface ExperienceMeta {
+  type: 'experience'
+  role: string
+  company: string
+  location: string
+  employment: string
+  /** `YYYY-MM`. */
+  start: string
+  /** `YYYY-MM`, or `present`. */
+  end: string
+  /** Human-readable dates, e.g. "Feb 2026 – Aug 2026". */
+  period: string
+  tags: string[]
+}
+
+export interface ProjectMeta {
+  type: 'project'
+  title: string
+  year: number
+  status: string
+  category: string
+  tags: string[]
+  github?: string
+  demo?: string
+}
+
+export type FileMeta = ExperienceMeta | ProjectMeta
+
+/** A file's metadata. The whole list ships with the first page load. */
+export interface VfsFile {
+  /** Path from the content root, e.g. `experience/dell.md`. */
+  path: string
+  name: string
+  /** Parent folder path, or `''` at the root. */
+  dir: string
+  /** URL for the file, e.g. `/experience/dell`. */
+  route: string
+  /** Display name of the language, e.g. "Markdown". */
+  language: string
+  view: FileView
+  /** Human title, used for the document title and in lists. */
+  title: string
+  /** A one-line summary, used for search results and link previews. */
+  description: string
+  /** Structured frontmatter for experience and project files. */
+  meta?: FileMeta
+}
+
+export type TreeNode =
+  | { type: 'folder'; name: string; path: string; children: TreeNode[] }
+  | { type: 'file'; name: string; path: string }
+
+/** Token colours, in the order used by `SourceContent` class names and the minimap. */
+export const TOKEN_COLORS = [
+  'foreground',
+  'keyword',
+  'string',
+  'function',
+  'constant',
+  'parameter',
+  'comment',
+  'punctuation',
+  'link',
+] as const
+
+export interface SourceContent {
+  /** One HTML string per line, with tokens as `<span class="tk-N">`. */
+  lines: string[]
+  /** Per line, a flat list of `[column, length, colorIndex]` triples for the minimap. */
+  minimap: number[][]
+}
+
+export type SkillLevel = 'familiar' | 'proficient' | 'advanced'
+
+export interface SkillGroup {
+  /** The package.json field, e.g. `dependencies`. */
+  field: string
+  title: string
+  skills: { name: string; level: SkillLevel }[]
+}
+
+export interface SkillsData {
+  name: string
+  version: string
+  description: string
+  license: string
+  homepage?: string
+  repository?: string
+  keywords: string[]
+  groups: SkillGroup[]
+}
+
+export interface Degree {
+  degree: string
+  institution: string
+  location: string
+  start: number
+  end: number
+  status: string
+  gpa?: string
+  coursework: string[]
+  achievements: string[]
+}
+
+export interface EducationData {
+  degrees: Degree[]
+}
+
+export interface Publication {
+  key: string
+  kind: string
+  title: string
+  authors: string[]
+  venue: string
+  /** e.g. "Oct 2024". */
+  date: string
+  year: number
+  url?: string
+  abstract?: string
+}
+
+export interface ContactData {
+  location?: string
+  links: { label: string; url: string }[]
+  topics: string[]
+  endpoint?: string
+}
+
+export type PreviewContent =
+  | { view: 'markdown'; html: string }
+  | { view: 'education'; data: EducationData }
+  | { view: 'skills'; data: SkillsData }
+  | { view: 'publications'; entries: Publication[] }
+  | { view: 'contact'; data: ContactData }
+  | { view: 'pdf'; url: string }
+  | { view: 'source' }
+
+/** A file's contents. Each file is its own small chunk, loaded when opened. */
+export interface FileContent {
+  /** Highlighted source, or `null` for binary files. */
+  source: SourceContent | null
+  preview: PreviewContent
+}
