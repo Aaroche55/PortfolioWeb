@@ -1,5 +1,6 @@
 import type { IconName } from '@/components/icons'
 import type { SidebarViewId } from '@/state/layout'
+import { SCM_CHANGE_COUNT } from '@/vfs'
 import { CommandIds, type CommandId } from '../commandIds'
 
 export interface SidebarViewInfo {
@@ -8,6 +9,8 @@ export interface SidebarViewInfo {
   icon: IconName
   /** The command that shows this view. Its keybinding appears in the tooltip. */
   command: CommandId
+  /** A count shown on the activity bar icon. */
+  badge?: number
 }
 
 /** The sidebar views, in activity bar order. */
@@ -19,6 +22,7 @@ export const SIDEBAR_VIEWS: readonly SidebarViewInfo[] = [
     title: 'Source Control',
     icon: 'source-control',
     command: CommandIds.showSourceControl,
+    badge: SCM_CHANGE_COUNT,
   },
   {
     id: 'extensions',

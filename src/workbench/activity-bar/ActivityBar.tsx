@@ -5,6 +5,7 @@ import { cx } from '@/lib/cx'
 import { formatChord } from '@/lib/keys'
 import { useLayout } from '@/state/layout'
 import { CommandIds } from '../commandIds'
+import { preloadSidebarView } from '../sidebar/viewLoaders'
 import { SIDEBAR_VIEWS } from '../sidebar/views'
 
 export function ActivityBar() {
@@ -26,7 +27,9 @@ export function ActivityBar() {
               icon={view.icon}
               label={keybinding ? `${view.title} (${formatChord(keybinding)})` : view.title}
               active={sidebarVisible && sidebarView === view.id}
+              badge={view.badge}
               onClick={() => toggleView(view.id)}
+              onPointerEnter={() => preloadSidebarView(view.id)}
             />
           )
         })}
@@ -48,10 +51,12 @@ interface ActivityItemProps {
   icon: IconName
   label: string
   active?: boolean
+  badge?: number
   onClick?: () => void
+  onPointerEnter?: () => void
 }
 
-function ActivityItem({ icon, label, active, onClick }: ActivityItemProps) {
+function ActivityItem({ icon, label, active, badge, onClick, onPointerEnter }: ActivityItemProps) {
   return (
     <button
       type="button"
@@ -59,6 +64,7 @@ function ActivityItem({ icon, label, active, onClick }: ActivityItemProps) {
       title={label}
       aria-pressed={active}
       onClick={onClick}
+      onPointerEnter={onPointerEnter}
       className={cx(
         'relative flex h-12 w-12 items-center justify-center transition-colors duration-100',
         'before:absolute before:inset-y-2.5 before:left-0 before:w-0.5 before:rounded-r before:bg-accent before:transition-opacity',
@@ -68,6 +74,11 @@ function ActivityItem({ icon, label, active, onClick }: ActivityItemProps) {
       )}
     >
       <Icon name={icon} size={24} />
+      {!!badge && (
+        <span className="absolute right-2 bottom-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9.5px] leading-none font-semibold text-on-accent">
+          {badge}
+        </span>
+      )}
     </button>
   )
 }
