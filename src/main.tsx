@@ -10,6 +10,7 @@ import { prefetchAllWhenIdle } from '@/vfs'
 import { registerWorkbenchCommands } from '@/workbench/commands'
 import { registerEditorCommands } from '@/workbench/editor/commands'
 import { installAutoReveal } from '@/workbench/editor/navigation'
+import { preloadSidebarViewsWhenIdle } from '@/workbench/sidebar/viewLoaders'
 
 // Commands exist before the first render, so the UI can read their keybindings.
 registerWorkbenchCommands()
@@ -27,3 +28,4 @@ createRoot(document.getElementById('root')!).render(
 )
 
 prefetchAllWhenIdle()
+preloadSidebarViewsWhenIdle()

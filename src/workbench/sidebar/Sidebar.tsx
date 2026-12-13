@@ -1,10 +1,17 @@
-import { useRef } from 'react'
-import { IconButton } from '@/components/IconButton'
+import { lazy, Suspense, useRef, type ComponentType } from 'react'
 import { Sash } from '@/components/Sash'
-import { SIDEBAR_SIZE, useLayout } from '@/state/layout'
+import { SIDEBAR_SIZE, useLayout, type SidebarViewId } from '@/state/layout'
 import { Explorer } from './explorer/Explorer'
-import { ViewPlaceholder } from './ViewPlaceholder'
+import { ViewHeader } from './ViewHeader'
+import { VIEW_LOADERS } from './viewLoaders'
 import { getSidebarView } from './views'
+
+const VIEWS: Record<SidebarViewId, ComponentType> = {
+  explorer: Explorer,
+  search: lazy(VIEW_LOADERS.search),
+  scm: lazy(VIEW_LOADERS.scm),
+  extensions: lazy(VIEW_LOADERS.extensions),
+}
 
 /** Keep at least this much room for the editor when the sidebar is dragged wide. */
 const EDITOR_MIN_WIDTH = 240
@@ -19,6 +26,7 @@ export function Sidebar() {
   const ref = useRef<HTMLElement>(null)
 
   const view = getSidebarView(viewId)
+  const View = VIEWS[view.id]
 
   return (
     // Hidden rather than unmounted, so scroll position and view state survive toggling.
@@ -29,15 +37,10 @@ export function Sidebar() {
       style={{ width }}
       className="relative flex max-w-[calc(100vw-288px)] shrink-0 flex-col border-r border-line bg-sidebar"
     >
-      <div className="flex h-[35px] shrink-0 items-center justify-between pr-2 pl-5 select-none">
-        <h2 className="truncate text-2xs font-medium tracking-[0.08em] text-fg-muted uppercase">
-          {view.title}
-        </h2>
-        <IconButton icon="ellipsis" label="More Actions…" />
-      </div>
-
-      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
-        {view.id === 'explorer' ? <Explorer /> : <ViewPlaceholder view={view} />}
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <Suspense fallback={<ViewHeader title={view.title} />}>
+          <View />
+        </Suspense>
       </div>
 
       <Sash
