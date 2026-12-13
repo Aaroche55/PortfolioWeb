@@ -2,16 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aaron Roche - Software Engineer & Researcher</title>
-    <meta name="description" content="Personal portfolio website showcasing software engineering and research work" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Aaron Roche: Software Engineer & Researcher</title>
+    <meta
+      name="description"
+      content="Aaron Roche is a software engineering student and researcher working on AI, machine learning and autonomous systems."
+    />
+    <meta name="theme-color" content="#0e0c14" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved theme before first paint so there is no flash.
+      // Keep the key and theme ids in sync with src/state/theme.ts and src/themes/registry.ts.
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('ar.theme')
+          var light = matchMedia('(prefers-color-scheme: light)').matches
+          document.documentElement.dataset.theme = saved || (light ? 'daylight' : 'amethyst')
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
