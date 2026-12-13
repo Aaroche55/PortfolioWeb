@@ -40,6 +40,7 @@ import search from '@vscode/codicons/src/icons/search.svg?codicon'
 import settingsGear from '@vscode/codicons/src/icons/settings-gear.svg?codicon'
 import sourceControl from '@vscode/codicons/src/icons/source-control.svg?codicon'
 import terminal from '@vscode/codicons/src/icons/terminal.svg?codicon'
+import trash from '@vscode/codicons/src/icons/trash.svg?codicon'
 import terminalBash from '@vscode/codicons/src/icons/terminal-bash.svg?codicon'
 import verified from '@vscode/codicons/src/icons/verified.svg?codicon'
 import warning from '@vscode/codicons/src/icons/warning.svg?codicon'
@@ -88,6 +89,7 @@ export const icons = {
   'source-control': sourceControl,
   terminal,
   'terminal-bash': terminalBash,
+  trash,
   verified,
   warning,
 } satisfies Record<string, IconData>
