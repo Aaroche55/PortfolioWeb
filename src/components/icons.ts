@@ -15,6 +15,7 @@ import close from '@vscode/codicons/src/icons/close.svg?codicon'
 import code from '@vscode/codicons/src/icons/code.svg?codicon'
 import collapseAll from '@vscode/codicons/src/icons/collapse-all.svg?codicon'
 import error from '@vscode/codicons/src/icons/error.svg?codicon'
+import ellipsis from '@vscode/codicons/src/icons/ellipsis.svg?codicon'
 import extensions from '@vscode/codicons/src/icons/extensions.svg?codicon'
 import file from '@vscode/codicons/src/icons/file.svg?codicon'
 import filePdf from '@vscode/codicons/src/icons/file-pdf.svg?codicon'
@@ -33,6 +34,7 @@ import library from '@vscode/codicons/src/icons/library.svg?codicon'
 import linkExternal from '@vscode/codicons/src/icons/link-external.svg?codicon'
 import location from '@vscode/codicons/src/icons/location.svg?codicon'
 import markdown from '@vscode/codicons/src/icons/markdown.svg?codicon'
+import menu from '@vscode/codicons/src/icons/menu.svg?codicon'
 import mortarBoard from '@vscode/codicons/src/icons/mortar-board.svg?codicon'
 import openPreview from '@vscode/codicons/src/icons/open-preview.svg?codicon'
 import packageIcon from '@vscode/codicons/src/icons/package.svg?codicon'
@@ -63,6 +65,7 @@ export const icons = {
   'chevron-up': chevronUp,
   close,
   code,
+  ellipsis,
   error,
   'collapse-all': collapseAll,
   extensions,
@@ -83,6 +86,7 @@ export const icons = {
   'link-external': linkExternal,
   location,
   markdown,
+  menu,
   'mortar-board': mortarBoard,
   'open-preview': openPreview,
   package: packageIcon,
