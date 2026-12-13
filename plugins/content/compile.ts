@@ -9,12 +9,16 @@ import type {
   FileView,
   PreviewContent,
   Publication,
+  SearchIndexEntry,
+  SkillIndexGroup,
   SkillsData,
+  Timeline,
   TreeNode,
   VfsFile,
 } from '../../src/vfs/types.ts'
 import { parseAuthors, parseBibtex } from './bibtex.ts'
 import { highlightSource } from './highlight.ts'
+import { buildSearchIndex, buildSkills, buildTimeline } from './indexes.ts'
 import { renderMarkdown, type LinkTarget } from './markdown.ts'
 import {
   education,
@@ -40,6 +44,9 @@ export interface CompiledContent {
   tree: TreeNode[]
   /** Extra routes, e.g. folder routes like `/experience`, mapped to the file they open. */
   redirects: Record<string, string>
+  searchIndex: SearchIndexEntry[]
+  timeline: Timeline
+  skills: SkillIndexGroup[]
 }
 
 /** URLs that differ from the default of "path without extension". */
@@ -128,7 +135,18 @@ export async function compileContent(root: string): Promise<CompiledContent> {
     compiled.push({ file, absolutePath: join(root, file.path), content })
   }
 
-  return { files: compiled, tree, redirects }
+  const previews = compiled.map(({ content }) => content?.preview)
+  const education = previews.find((preview) => preview?.view === 'education')
+  const skills = previews.find((preview) => preview?.view === 'skills')
+
+  return {
+    files: compiled,
+    tree,
+    redirects,
+    searchIndex: buildSearchIndex(files, texts),
+    timeline: buildTimeline(files, education?.view === 'education' ? education.data : undefined),
+    skills: buildSkills(skills?.view === 'skills' ? skills.data : undefined, files),
+  }
 }
 
 async function compileFile(
