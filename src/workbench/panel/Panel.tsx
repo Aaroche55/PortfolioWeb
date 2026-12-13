@@ -1,40 +1,19 @@
-import { lazy, Suspense, useRef, type ComponentType } from 'react'
+import { useRef } from 'react'
 import { executeCommand } from '@/app/commands'
 import { useProblems } from '@/features/problems/useProblems'
-import { loadTerminal } from '@/features/terminal/load'
 import { IconButton } from '@/components/IconButton'
 import { Sash } from '@/components/Sash'
 import { cx } from '@/lib/cx'
-import { PANEL_SIZE, useLayout, type PanelTabId } from '@/state/layout'
+import { PANEL_SIZE, selectPanelOpen, useLayout } from '@/state/layout'
 import { CommandIds } from '../commandIds'
-
-const TABS: readonly { id: PanelTabId; title: string }[] = [
-  { id: 'problems', title: 'Problems' },
-  { id: 'output', title: 'Output' },
-  { id: 'terminal', title: 'Terminal' },
-]
-
-// Each view's code loads the first time it's shown, separately from the main bundle.
-const VIEWS: Record<PanelTabId, ComponentType> = {
-  problems: lazy(() =>
-    import('@/features/problems/ProblemsView').then((m) => ({ default: m.ProblemsView })),
-  ),
-  output: lazy(() =>
-    import('@/features/output/OutputView').then((m) => ({ default: m.OutputView })),
-  ),
-  terminal: lazy(loadTerminal),
-}
-
-const CLEAR_ACTIONS: Partial<Record<PanelTabId, { label: string; command: string }>> = {
-  terminal: { label: 'Clear Terminal', command: CommandIds.clearTerminal },
-  output: { label: 'Clear Output', command: CommandIds.clearOutput },
-}
+import { PanelViewContent } from './PanelViewContent'
+import { PANEL_CLEAR_ACTIONS, PANEL_TABS } from './tabs'
 
 /** Keep at least this much of the editor visible when the panel is dragged tall. */
 const EDITOR_MIN_HEIGHT = 120
 
 export function Panel() {
-  const visible = useLayout((state) => state.panelVisible)
+  const visible = useLayout(selectPanelOpen)
   const height = useLayout((state) => state.panelHeight)
   const activeTab = useLayout((state) => state.panelTab)
   const maximized = useLayout((state) => state.panelMaximized)
@@ -44,9 +23,8 @@ export function Panel() {
   const ref = useRef<HTMLElement>(null)
   const problemCount = useProblems().length
 
-  const active = TABS.find((tab) => tab.id === activeTab) ?? TABS[0]!
-  const View = VIEWS[active.id]
-  const clearAction = CLEAR_ACTIONS[active.id]
+  const active = PANEL_TABS.find((tab) => tab.id === activeTab) ?? PANEL_TABS[0]!
+  const clearAction = PANEL_CLEAR_ACTIONS[active.id]
 
   return (
     <section
@@ -61,7 +39,7 @@ export function Panel() {
     >
       <div className="flex h-[35px] shrink-0 items-center justify-between pr-2 pl-3 select-none">
         <div role="tablist" aria-label="Panel views" className="flex h-full items-stretch gap-1">
-          {TABS.map((tab) => {
+          {PANEL_TABS.map((tab) => {
             const selected = tab.id === active.id
             return (
               <button
@@ -107,11 +85,7 @@ export function Panel() {
       </div>
 
       <div role="tabpanel" aria-label={active.title} className="min-h-0 flex-1">
-        {visible && (
-          <Suspense fallback={null}>
-            <View />
-          </Suspense>
-        )}
+        {visible && <PanelViewContent tab={active.id} />}
       </div>
 
       {!maximized && (
