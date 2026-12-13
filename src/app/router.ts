@@ -1,11 +1,9 @@
 import { useOnboarding } from '@/features/onboarding/state'
+import { pageTitle } from './meta'
 import { useEditor } from '@/state/editor'
 import { describeInput, resolveVirtualRoute, WELCOME_PATH } from '@/state/editorInputs'
 import { useExplorer } from '@/state/explorer'
 import { HOME_PATH, loadFile, resolveRoute } from '@/vfs'
-
-const SITE_NAME = 'Aaron Roche'
-const HOME_TITLE = 'Aaron Roche: Software Engineer & Researcher'
 
 /**
  * Keeps the URL and the active tab in step. There is no router library: the
@@ -61,7 +59,7 @@ function syncLocation(mode: 'push' | 'replace' | 'none') {
   const { activePath } = useEditor.getState()
   const input = activePath ? describeInput(activePath) : undefined
 
-  document.title = !input || input.path === HOME_PATH ? HOME_TITLE : `${input.title} · ${SITE_NAME}`
+  document.title = pageTitle(input?.title ?? '', !input || input.path === HOME_PATH)
 
   const url = input?.route ?? '/'
   if (mode === 'none' || url === window.location.pathname) return

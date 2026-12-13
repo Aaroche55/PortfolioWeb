@@ -1,6 +1,7 @@
 import { resolve } from 'node:path'
 import type { Plugin, ViteDevServer } from 'vite'
 import { compileContent, type CompiledContent } from './compile.ts'
+import { writePages } from './pages.ts'
 
 const MANIFEST_ID = 'virtual:content'
 const FILE_ID_PREFIX = 'virtual:content/file/'
@@ -66,6 +67,12 @@ export function content(options: { dir: string }): Plugin {
       }
 
       return null
+    },
+
+    // After a build, write a separate HTML page for every route (see pages.ts).
+    async writeBundle(options) {
+      if (this.environment.config.command !== 'build' || !options.dir) return
+      await writePages(options.dir, await compile())
     },
 
     configureServer(server) {
