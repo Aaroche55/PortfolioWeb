@@ -166,7 +166,10 @@ export function QuickInput() {
                     <Highlighted
                       text={item.description}
                       matches={item.descriptionMatches}
-                      className="text-[12px] text-fg-subtle"
+                      className={cx(
+                        'text-[12px]',
+                        index === activeIndex ? 'text-fg-muted' : 'text-fg-subtle',
+                      )}
                     />
                   )}
                   {item.keybinding && (

@@ -120,11 +120,11 @@ function Tab({ tab, active, dropBefore, dropAfter, ...dragHandlers }: TabProps) 
   const file = describeInput(tab.path)
   if (!file) return null
 
+  // The close button is a sibling of the tab, not inside it: a button nested
+  // in another interactive element is unreachable for assistive technology.
   return (
     <div
-      role="tab"
-      aria-selected={active}
-      tabIndex={active ? 0 : -1}
+      role="presentation"
       title={file.virtual ? file.title : file.path}
       draggable
       {...dragHandlers}
@@ -136,13 +136,9 @@ function Tab({ tab, active, dropBefore, dropAfter, ...dragHandlers }: TabProps) 
       onAuxClick={(event) => {
         if (event.button === 1) closeTab(tab.path)
       }}
-      onKeyDown={(event) => {
-        if (event.key === 'Delete' || event.key === 'Backspace') closeTab(tab.path)
-      }}
       onPointerEnter={file.virtual ? undefined : () => prefetchFile(tab.path)}
       className={cx(
-        'group relative flex h-full shrink-0 cursor-pointer items-center gap-1.5 border-r border-r-line pr-1.5 pl-3 outline-none',
-        'focus-visible:outline focus-visible:-outline-offset-1 focus-visible:outline-focus',
+        'group relative flex h-full shrink-0 cursor-pointer items-center border-r border-r-line pr-1.5',
         'before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-accent',
         active
           ? 'bg-tab-active text-fg before:opacity-100'
@@ -158,15 +154,27 @@ function Tab({ tab, active, dropBefore, dropAfter, ...dragHandlers }: TabProps) 
           )}
         />
       )}
-      <EditorIcon path={tab.path} name={file.name} />
-      <span className={cx('max-w-[180px] truncate', !tab.pinned && 'pr-0.5 italic')}>
-        {file.name}
-      </span>
-      <button
-        type="button"
-        aria-label={`Close ${file.name}`}
+      <div
+        role="tab"
+        aria-selected={active}
+        aria-keyshortcuts="Delete Alt+W"
+        tabIndex={active ? 0 : -1}
+        onKeyDown={(event) => {
+          if (event.key === 'Delete' || event.key === 'Backspace') closeTab(tab.path)
+          if (event.key === 'Enter' || event.key === ' ') openFile(tab.path)
+        }}
+        className="flex h-full items-center gap-1.5 pr-1.5 pl-3 outline-none focus-visible:outline focus-visible:-outline-offset-1 focus-visible:outline-focus"
+      >
+        <EditorIcon path={tab.path} name={file.name} />
+        <span className={cx('max-w-[180px] truncate', !tab.pinned && 'pr-0.5 italic')}>
+          {file.name}
+        </span>
+      </div>
+      {/* Mouse only: keyboard users close tabs with Delete or Alt+W, and a tab list
+          may only contain tabs. */}
+      <span
+        aria-hidden
         title={`Close (${formatChord('alt+w')})`}
-        tabIndex={-1}
         onClick={(event) => {
           event.stopPropagation()
           closeTab(tab.path)
@@ -177,7 +185,7 @@ function Tab({ tab, active, dropBefore, dropAfter, ...dragHandlers }: TabProps) 
         )}
       >
         <Icon name="close" size={14} />
-      </button>
+      </span>
     </div>
   )
 }
