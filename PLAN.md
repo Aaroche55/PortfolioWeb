@@ -41,7 +41,7 @@ touched until the redesign is finished and approved.
 | Markdown | **unified / remark / rehype**, run **at build time** | Previews ship as ready-made HTML |
 | Content validation | **zod**, at build time | A typo in a content file fails the build with a clear message |
 | Search | Literal and regex line search over a build-time text index, like VS Code's | The whole site is a few hundred lines, so a search index library isn't needed. The index loads only with the Search view |
-| Command palette | **cmdk** | Accessible fuzzy palette, loaded on first use |
+| Command palette | Custom quick input (WAI-ARIA combobox) | Supports VS Code's modes (files, `>` commands, `:` line, `?` help, theme picker with live preview) and highlights fuzzy matches. Smaller than a library, and loaded on first use |
 | Panel resizing | Custom "sash" component | Sizes in pixels like VS Code, and dragging writes a CSS variable directly, so React never re-renders mid-drag |
 | Routing | Custom URL sync, no router library | The active tab *is* the route |
 | Animation | CSS transitions first. `motion` only where gestures need physics (mobile drawers and sheets) | Keeps the core bundle light |
@@ -250,9 +250,10 @@ portfolio/
   | `theme <name>` | Changes the theme |
   | `history`, `exit` | Command history, and closing the panel |
   | `cv` | Opens the CV (only when a CV exists) |
+  | `tree`, `grep`, `search` | Show every file, search the files, or open the Search view |
 
 - **Easter eggs:** `sudo hire aaron`, `rm -rf /`, `coffee`, `matrix`, `vim`
-  (good luck quitting), and more.
+  (good luck quitting), `cowsay`, `fortune`, `ls -a` and more.
 
 ## Themes (original designs)
 
@@ -284,7 +285,7 @@ At the end of each phase, work pauses for a review in the browser.
   - Build the content pipeline and migrate and rewrite the content.
   - Explorer tree, tabs, URL sync, previews, source view and breadcrumbs.
 - [x] **3. Sidebar views:** Search, Source Control and Extensions.
-- [ ] **4. Interaction:**
+- [x] **4. Interaction:**
   - Command registry and keybindings.
   - Command palette, terminal playground and title-bar menus.
 - [ ] **5. Features:**
