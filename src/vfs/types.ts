@@ -207,3 +207,18 @@ export interface SkillIndexGroup {
   title: string
   skills: SkillEntry[]
 }
+
+/** Facts about Aaron used across the UI (menus, terminal, palette), built from the content. */
+export interface Profile {
+  /** From README.md's heading. */
+  name: string
+  /** From README.md's first paragraph. */
+  tagline: string
+  /** From contact.sh. */
+  location?: string
+  links: { label: string; url: string }[]
+  /** From education.json's first degree. */
+  education?: Pick<Degree, 'degree' | 'institution' | 'start' | 'end' | 'status'>
+  /** From package.json. */
+  keywords: string[]
+}

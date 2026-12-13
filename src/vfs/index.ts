@@ -1,5 +1,5 @@
-import { files, loaders, redirects, scmChangeCount, tree } from 'virtual:content'
-import type { FileContent, TreeNode, VfsFile } from './types'
+import { files, loaders, profile, redirects, scmChangeCount, tree } from 'virtual:content'
+import type { FileContent, Profile, TreeNode, VfsFile } from './types'
 
 /**
  * The portfolio's virtual file system. Metadata for every file is available
@@ -10,6 +10,9 @@ const filesByPath = new Map(files.map((file) => [file.path, file]))
 const filesByRoute = new Map(files.map((file) => [file.route, file]))
 
 export const fileTree: readonly TreeNode[] = tree
+
+/** Facts about Aaron shown around the UI, gathered from the content at build time. */
+export const PROFILE: Profile = profile
 
 /** In-progress items in the Source Control view, shown as a badge on its icon. */
 export const SCM_CHANGE_COUNT = scmChangeCount
@@ -79,6 +82,12 @@ export function loadFile(path: string): Promise<FileContent> {
   )
   contentCache.set(path, promise)
   return promise
+}
+
+/** A file's contents if they have already loaded, without waiting. */
+export function peekFile(path: string): FileContent | undefined {
+  const cached = contentCache.get(path)
+  return cached?.status === 'fulfilled' ? cached.value : undefined
 }
 
 /** Starts loading a file in the background, e.g. on hover. */

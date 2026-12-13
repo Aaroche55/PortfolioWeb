@@ -8,6 +8,7 @@ import type {
   FileMeta,
   FileView,
   PreviewContent,
+  Profile,
   Publication,
   SearchIndexEntry,
   SkillIndexGroup,
@@ -18,7 +19,7 @@ import type {
 } from '../../src/vfs/types.ts'
 import { parseAuthors, parseBibtex } from './bibtex.ts'
 import { highlightSource } from './highlight.ts'
-import { buildSearchIndex, buildSkills, buildTimeline } from './indexes.ts'
+import { buildProfile, buildSearchIndex, buildSkills, buildTimeline } from './indexes.ts'
 import { renderMarkdown, type LinkTarget } from './markdown.ts'
 import {
   education,
@@ -47,6 +48,7 @@ export interface CompiledContent {
   searchIndex: SearchIndexEntry[]
   timeline: Timeline
   skills: SkillIndexGroup[]
+  profile: Profile
 }
 
 /** URLs that differ from the default of "path without extension". */
@@ -138,14 +140,19 @@ export async function compileContent(root: string): Promise<CompiledContent> {
   const previews = compiled.map(({ content }) => content?.preview)
   const education = previews.find((preview) => preview?.view === 'education')
   const skills = previews.find((preview) => preview?.view === 'skills')
+  const contact = previews.find((preview) => preview?.view === 'contact')
+  const educationData = education?.view === 'education' ? education.data : undefined
+  const skillsData = skills?.view === 'skills' ? skills.data : undefined
+  const contactData = contact?.view === 'contact' ? contact.data : undefined
 
   return {
     files: compiled,
     tree,
     redirects,
     searchIndex: buildSearchIndex(files, texts),
-    timeline: buildTimeline(files, education?.view === 'education' ? education.data : undefined),
-    skills: buildSkills(skills?.view === 'skills' ? skills.data : undefined, files),
+    timeline: buildTimeline(files, educationData),
+    skills: buildSkills(skillsData, files),
+    profile: buildProfile(files, educationData, contactData, skillsData),
   }
 }
 

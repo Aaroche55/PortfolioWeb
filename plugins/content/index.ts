@@ -86,7 +86,7 @@ function fileModuleId(path: string): string {
   return path.replace(/[^a-zA-Z0-9]+/g, '-')
 }
 
-function manifestModule({ files, tree, redirects, timeline }: CompiledContent): string {
+function manifestModule({ files, tree, redirects, timeline, profile }: CompiledContent): string {
   const loaders = files
     .map(
       ({ file }) =>
@@ -100,6 +100,7 @@ function manifestModule({ files, tree, redirects, timeline }: CompiledContent): 
     `export const redirects = ${JSON.stringify(redirects)}`,
     // Shown as a badge on the Source Control icon, before its view has loaded.
     `export const scmChangeCount = ${timeline.changes.length}`,
+    `export const profile = ${JSON.stringify(profile)}`,
     `export const loaders = {\n${loaders}\n}`,
   ].join('\n')
 }
