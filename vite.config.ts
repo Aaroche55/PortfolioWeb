@@ -5,6 +5,7 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { codicons } from './plugins/codicons.ts'
 import { content } from './plugins/content/index.ts'
+import { preloadFonts } from './plugins/preloadFonts.ts'
 
 export default defineConfig({
   base: '/',
@@ -14,6 +15,7 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
+    preloadFonts([/inter-latin-wght-normal-[\w-]+\.woff2$/]),
   ],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
