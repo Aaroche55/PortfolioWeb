@@ -133,6 +133,8 @@ export interface ContactData {
   links: { label: string; url: string }[]
   topics: string[]
   endpoint?: string
+  /** 1-based line of each form field's assignment in contact.sh, e.g. `{ EMAIL: 6 }`. */
+  fieldLines: Record<string, number>
 }
 
 export type PreviewContent =
@@ -221,4 +223,16 @@ export interface Profile {
   education?: Pick<Degree, 'degree' | 'institution' | 'start' | 'end' | 'status'>
   /** From package.json. */
   keywords: string[]
+}
+
+/** An entry in the Problems panel. Most are light-hearted, generated from the content. */
+export interface Problem {
+  /** The file it's about, if any. */
+  path?: string
+  /** 1-based line in that file. */
+  line?: number
+  severity: 'error' | 'warning' | 'info'
+  message: string
+  /** Shown like a lint rule name, e.g. `career-lint(degree-in-progress)`. */
+  code: string
 }

@@ -8,6 +8,7 @@ import type {
   FileMeta,
   FileView,
   PreviewContent,
+  Problem,
   Profile,
   Publication,
   SearchIndexEntry,
@@ -19,7 +20,13 @@ import type {
 } from '../../src/vfs/types.ts'
 import { parseAuthors, parseBibtex } from './bibtex.ts'
 import { highlightSource } from './highlight.ts'
-import { buildProfile, buildSearchIndex, buildSkills, buildTimeline } from './indexes.ts'
+import {
+  buildProblems,
+  buildProfile,
+  buildSearchIndex,
+  buildSkills,
+  buildTimeline,
+} from './indexes.ts'
 import { renderMarkdown, type LinkTarget } from './markdown.ts'
 import {
   education,
@@ -49,6 +56,7 @@ export interface CompiledContent {
   timeline: Timeline
   skills: SkillIndexGroup[]
   profile: Profile
+  problems: Problem[]
 }
 
 /** URLs that differ from the default of "path without extension". */
@@ -153,6 +161,7 @@ export async function compileContent(root: string): Promise<CompiledContent> {
     timeline: buildTimeline(files, educationData),
     skills: buildSkills(skillsData, files),
     profile: buildProfile(files, educationData, contactData, skillsData),
+    problems: buildProblems(files, texts, educationData, skillsData),
   }
 }
 
@@ -286,12 +295,14 @@ function metaTitle(meta: FileMeta | undefined): string | undefined {
 /** Reads shell-style `KEY="value"` assignments from contact.sh. */
 function parseContactScript(text: string): ContactData {
   const vars: Record<string, string> = {}
+  const fieldLines: Record<string, number> = {}
   let topics: string[] = []
-  for (const line of text.split('\n')) {
+  for (const [index, line] of text.split('\n').entries()) {
     const match = /^([A-Z_]+)="([^"]*)"\s*(?:#\s*(.*))?$/.exec(line.trim())
     if (!match) continue
     const [, name = '', value = '', comment] = match
     vars[name] = value
+    fieldLines[name] = index + 1
     if (name === 'TOPIC' && comment) topics = comment.split('|').map((topic) => topic.trim())
   }
 
@@ -305,6 +316,7 @@ function parseContactScript(text: string): ContactData {
     links,
     topics,
     endpoint: vars.ENDPOINT || undefined,
+    fieldLines,
   }
 }
 

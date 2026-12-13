@@ -1,5 +1,5 @@
-import { files, loaders, profile, redirects, scmChangeCount, tree } from 'virtual:content'
-import type { FileContent, Profile, TreeNode, VfsFile } from './types'
+import { files, loaders, problems, profile, redirects, scmChangeCount, tree } from 'virtual:content'
+import type { FileContent, Problem, Profile, TreeNode, VfsFile } from './types'
 
 /**
  * The portfolio's virtual file system. Metadata for every file is available
@@ -13,6 +13,9 @@ export const fileTree: readonly TreeNode[] = tree
 
 /** Facts about Aaron shown around the UI, gathered from the content at build time. */
 export const PROFILE: Profile = profile
+
+/** Problems generated from the content at build time. */
+export const CONTENT_PROBLEMS: readonly Problem[] = problems
 
 /** In-progress items in the Source Control view, shown as a badge on its icon. */
 export const SCM_CHANGE_COUNT = scmChangeCount
