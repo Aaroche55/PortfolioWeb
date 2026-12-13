@@ -292,10 +292,10 @@ At the end of each phase, work pauses for a review in the browser.
   - Welcome tab, contact form, and the Problems and Output panels.
   - All themes and the CV switch.
 - [x] **6. Responsive:** the tablet and mobile layouts.
-- [ ] **7. Polish and launch:**
+- [x] **7. Polish and launch:**
   - Motion, accessibility and performance passes.
   - Per-route meta and prerendered HTML for SEO and link previews.
-  - Update the README, then merge to `main` and deploy.
+  - Update the README, then merge to `main` and deploy (`npm run deploy`).
 
 ## Working conventions
 
