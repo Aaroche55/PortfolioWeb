@@ -40,7 +40,7 @@ touched until the redesign is finished and approved.
 | Highlighting | **Shiki**, run **at build time** | VS Code's own grammars. Nothing is highlighted in the browser |
 | Markdown | **unified / remark / rehype**, run **at build time** | Previews ship as ready-made HTML |
 | Content validation | **zod**, at build time | A typo in a content file fails the build with a clear message |
-| Search | **MiniSearch** | Tiny full-text index, loaded only when Search is opened |
+| Search | Literal and regex line search over a build-time text index, like VS Code's | The whole site is a few hundred lines, so a search index library isn't needed. The index loads only with the Search view |
 | Command palette | **cmdk** | Accessible fuzzy palette, loaded on first use |
 | Panel resizing | Custom "sash" component | Sizes in pixels like VS Code, and dragging writes a CSS variable directly, so React never re-renders mid-drag |
 | Routing | Custom URL sync, no router library | The active tab *is* the route |
@@ -283,7 +283,7 @@ At the end of each phase, work pauses for a review in the browser.
 - [x] **2. Content and editor:**
   - Build the content pipeline and migrate and rewrite the content.
   - Explorer tree, tabs, URL sync, previews, source view and breadcrumbs.
-- [ ] **3. Sidebar views:** Search, Source Control and Extensions.
+- [x] **3. Sidebar views:** Search, Source Control and Extensions.
 - [ ] **4. Interaction:**
   - Command registry and keybindings.
   - Command palette, terminal playground and title-bar menus.
