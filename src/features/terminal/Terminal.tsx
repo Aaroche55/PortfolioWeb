@@ -1,5 +1,6 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { SITE } from '@/app/site'
+import { useLayout } from '@/state/layout'
 import { displayPath } from './fs'
 import { Cmd, Line, Muted } from './output'
 import { cancelQuestion } from './prompt'
@@ -51,6 +52,9 @@ function Banner() {
   )
 }
 
+/** On phones, these run with one tap instead of typing. */
+const QUICK_COMMANDS = ['help', 'whoami', 'ls', 'git log --oneline', 'skills', 'contact', 'theme']
+
 /** The terminal playground: a small shell over the portfolio's files. */
 export function Terminal() {
   const entries = useTerminal((state) => state.entries)
@@ -59,6 +63,7 @@ export function Terminal() {
   const busy = useTerminal((state) => state.busy)
   const focusRequest = useTerminal((state) => state.focusRequest)
   const question = useTerminal((state) => state.question)
+  const mobile = useLayout((state) => state.viewport === 'mobile')
   const [input, setInput] = useState('')
   // Position while browsing history with ↑/↓, and the line typed before browsing.
   const [historyIndex, setHistoryIndex] = useState<number | null>(null)
@@ -151,41 +156,62 @@ export function Terminal() {
   }
 
   return (
-    <div
-      ref={scrollRef}
-      onClick={() => {
-        // Click anywhere to type, unless the visitor is selecting text to copy.
-        if (!window.getSelection()?.toString()) inputRef.current?.focus()
-      }}
-      className="h-full overflow-y-auto px-5 py-2 font-mono text-[13px] leading-5 text-fg [font-variant-ligatures:none]"
-    >
-      <div role="log" aria-label="Terminal output" aria-live="polite">
-        {entries.map((entry) => (
-          <Entry key={entry.id} entry={entry} />
-        ))}
+    <div className="flex h-full flex-col">
+      <div
+        ref={scrollRef}
+        onClick={() => {
+          // Click anywhere to type, unless the visitor is selecting text to copy.
+          if (!window.getSelection()?.toString()) inputRef.current?.focus()
+        }}
+        className="min-h-0 flex-1 overflow-y-auto px-5 py-2 font-mono text-[13px] leading-5 text-fg [font-variant-ligatures:none] max-md:px-3 pointer-coarse:text-[14px] pointer-coarse:leading-6"
+      >
+        <div role="log" aria-label="Terminal output" aria-live="polite">
+          {entries.map((entry) => (
+            <Entry key={entry.id} entry={entry} />
+          ))}
+        </div>
+        {!busy && (
+          <div className="flex">
+            {question ? (
+              <span className="shrink-0 whitespace-pre text-warning">{question}</span>
+            ) : (
+              <Prompt cwd={cwd} vim={mode === 'vim'} />
+            )}
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={(event) => {
+                setInput(event.target.value)
+                setHistoryIndex(null)
+              }}
+              onKeyDown={handleKeyDown}
+              aria-label="Terminal input"
+              spellCheck={false}
+              autoComplete="off"
+              autoCapitalize="off"
+              autoCorrect="off"
+              className="min-w-0 flex-1 bg-transparent caret-accent outline-none"
+            />
+          </div>
+        )}
       </div>
-      {!busy && (
-        <div className="flex">
-          {question ? (
-            <span className="shrink-0 whitespace-pre text-warning">{question}</span>
-          ) : (
-            <Prompt cwd={cwd} vim={mode === 'vim'} />
-          )}
-          <input
-            ref={inputRef}
-            value={input}
-            onChange={(event) => {
-              setInput(event.target.value)
-              setHistoryIndex(null)
-            }}
-            onKeyDown={handleKeyDown}
-            aria-label="Terminal input"
-            spellCheck={false}
-            autoComplete="off"
-            autoCapitalize="off"
-            autoCorrect="off"
-            className="min-w-0 flex-1 bg-transparent caret-accent outline-none"
-          />
+      {mobile && !question && mode === 'shell' && (
+        <div
+          role="toolbar"
+          aria-label="Command shortcuts"
+          className="scrollbar-none flex shrink-0 gap-1.5 overflow-x-auto border-t border-line px-3 py-2"
+        >
+          {QUICK_COMMANDS.map((command) => (
+            <button
+              key={command}
+              type="button"
+              disabled={busy}
+              onClick={() => void runCommandLine(command)}
+              className="h-9 shrink-0 rounded-full border border-line-strong bg-hover px-3.5 font-mono text-[13px] text-fg-muted active:bg-active"
+            >
+              {command}
+            </button>
+          ))}
         </div>
       )}
     </div>

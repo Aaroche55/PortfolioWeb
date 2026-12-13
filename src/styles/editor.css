@@ -220,3 +220,17 @@
 ::highlight(search-current) {
   background-color: color-mix(in srgb, var(--ide-warning) 60%, transparent);
 }
+
+/* Phones: wrap long lines instead of scrolling sideways. */
+@media (max-width: 767px) {
+  .source-lines {
+    width: auto;
+    font-size: 12.5px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .source-lines .ln {
+    position: static;
+    padding-right: 12px;
+  }
+}

@@ -98,9 +98,9 @@ export function QuickInput() {
         role="dialog"
         aria-label={picker === 'theme' ? 'Select color theme' : 'Command palette'}
         onPointerDown={(event) => event.stopPropagation()}
-        className="absolute top-[44px] left-1/2 w-[min(620px,calc(100vw-24px))] -translate-x-1/2 animate-[palette-in_120ms_ease-out] overflow-hidden rounded-lg border border-line-strong bg-widget shadow-widget"
+        className="absolute top-[44px] left-1/2 flex w-[min(620px,calc(100vw-24px))] -translate-x-1/2 animate-[palette-in_120ms_ease-out] flex-col overflow-hidden rounded-lg border border-line-strong bg-widget shadow-widget max-md:inset-0 max-md:w-full max-md:translate-x-0 max-md:rounded-none max-md:border-0 max-md:pt-[env(safe-area-inset-top)]"
       >
-        <div className="p-1.5">
+        <div className="flex items-center gap-1 p-1.5">
           <input
             ref={inputRef}
             autoFocus
@@ -115,8 +115,15 @@ export function QuickInput() {
             placeholder={result.placeholder}
             spellCheck={false}
             autoComplete="off"
-            className="h-8 w-full rounded-md border border-focus bg-input px-2.5 text-[13px] text-fg outline-none placeholder:text-fg-subtle"
+            className="h-8 w-full min-w-0 rounded-md border border-focus bg-input px-2.5 text-[13px] text-fg outline-none placeholder:text-fg-subtle max-md:h-11"
           />
+          <button
+            type="button"
+            onClick={close}
+            className="h-11 shrink-0 px-3 text-[15px] text-accent-text md:hidden"
+          >
+            Cancel
+          </button>
         </div>
 
         {result.message && (
@@ -129,7 +136,7 @@ export function QuickInput() {
             id={LIST_ID}
             role="listbox"
             aria-label="Results"
-            className="max-h-[min(440px,60vh)] overflow-y-auto pb-1.5"
+            className="max-h-[min(440px,60vh)] overflow-y-auto pb-1.5 max-md:max-h-none max-md:flex-1"
           >
             {items.map((item, index) => (
               <Fragment key={item.id}>
@@ -149,7 +156,7 @@ export function QuickInput() {
                   onPointerMove={() => index !== activeIndex && select(index)}
                   onClick={() => accept(item)}
                   className={cx(
-                    'mx-1.5 flex h-[26px] cursor-pointer items-center gap-2 rounded-md px-2',
+                    'mx-1.5 flex h-[26px] cursor-pointer items-center gap-2 rounded-md px-2 pointer-coarse:h-11',
                     index === activeIndex ? 'bg-accent/20 text-fg' : 'text-fg-muted',
                   )}
                 >

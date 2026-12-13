@@ -69,7 +69,7 @@ export function EditorTabs() {
   }
 
   return (
-    <div className="flex h-[35px] shrink-0 bg-tabs select-none">
+    <div className="flex h-[35px] shrink-0 bg-tabs select-none pointer-coarse:h-11">
       <div
         ref={stripRef}
         role="tablist"
@@ -173,7 +173,7 @@ function Tab({ tab, active, dropBefore, dropAfter, ...dragHandlers }: TabProps) 
         }}
         className={cx(
           'flex size-5 items-center justify-center rounded text-fg-muted hover:bg-hover hover:text-fg',
-          active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+          active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 pointer-coarse:hidden',
         )}
       >
         <Icon name="close" size={14} />

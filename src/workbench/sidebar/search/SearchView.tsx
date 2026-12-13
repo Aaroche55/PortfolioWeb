@@ -158,7 +158,7 @@ export function SearchView() {
                   data-result
                   aria-expanded={isOpen}
                   onClick={() => toggleCollapsed(file.path)}
-                  className="flex h-[22px] w-full items-center gap-1.5 pr-3 pl-2 text-left outline-none hover:bg-hover focus-visible:outline focus-visible:-outline-offset-1 focus-visible:outline-focus"
+                  className="flex h-[22px] w-full items-center gap-1.5 pr-3 pl-2 text-left outline-none hover:bg-hover focus-visible:outline focus-visible:-outline-offset-1 focus-visible:outline-focus pointer-coarse:h-10"
                 >
                   <Icon name={isOpen ? 'chevron-down' : 'chevron-right'} className="shrink-0" />
                   <FileIcon name={file.name} />
@@ -180,7 +180,7 @@ export function SearchView() {
                           title={match.text.trim()}
                           onClick={() => openResult(file.path, match)}
                           className={cx(
-                            'flex h-[22px] w-full items-center pr-3 pl-[38px] text-left whitespace-pre text-fg-muted outline-none focus-visible:outline focus-visible:-outline-offset-1 focus-visible:outline-focus',
+                            'flex h-[22px] w-full items-center pr-3 pl-[38px] text-left whitespace-pre text-fg-muted outline-none focus-visible:outline focus-visible:-outline-offset-1 focus-visible:outline-focus pointer-coarse:h-10',
                             selected === `${file.path}:${match.line}`
                               ? 'bg-active text-fg'
                               : 'hover:bg-hover',

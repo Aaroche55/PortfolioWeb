@@ -26,7 +26,7 @@ export function Watermark() {
         </div>
       </div>
 
-      <dl className="grid grid-cols-[auto_auto] items-center gap-x-4 gap-y-2.5 text-[12px]">
+      <dl className="grid grid-cols-[auto_auto] items-center gap-x-4 gap-y-2.5 text-[12px] pointer-coarse:hidden">
         {hints.map(
           (command) =>
             command?.keybinding && (
