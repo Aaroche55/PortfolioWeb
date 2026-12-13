@@ -45,13 +45,15 @@ export function eventChordKey(event: KeyboardEvent): string {
 }
 
 /**
- * Uses the physical key for letters, digits and the backtick so that Alt or
+ * Uses the physical key for letters, digits, backtick and brackets so that Alt or
  * Option combinations (e.g. ⌥W → "∑") and keyboard layouts still match.
  */
 function eventKey({ code, key }: KeyboardEvent): string {
   if (code.startsWith('Key')) return code.slice(3).toLowerCase()
   if (code.startsWith('Digit')) return code.slice(5)
   if (code === 'Backquote') return '`'
+  if (code === 'BracketLeft') return '['
+  if (code === 'BracketRight') return ']'
   return key.toLowerCase()
 }
 

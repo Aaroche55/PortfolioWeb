@@ -1,0 +1,214 @@
+/* Syntax tokens. Class numbers match TOKEN_COLORS in src/vfs/types.ts. */
+.tk-1 {
+  color: var(--shiki-token-keyword);
+}
+.tk-2 {
+  color: var(--shiki-token-string);
+}
+.tk-3 {
+  color: var(--shiki-token-function);
+}
+.tk-4 {
+  color: var(--shiki-token-constant);
+}
+.tk-5 {
+  color: var(--shiki-token-parameter);
+}
+.tk-6 {
+  color: var(--shiki-token-comment);
+}
+.tk-7 {
+  color: var(--shiki-token-punctuation);
+}
+.tk-8 {
+  color: var(--shiki-token-link);
+}
+.tk-i {
+  font-style: italic;
+}
+.tk-b {
+  font-weight: 600;
+}
+
+/* Source view: one row per line, so long lines can scroll or wrap without
+   the line numbers drifting out of place. */
+.source-lines {
+  width: max-content;
+  min-width: 100%;
+  padding-bottom: 40vh; /* Scroll past the last line, like the editor does. */
+  color: var(--shiki-foreground);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-variant-ligatures: none;
+  tab-size: 2;
+  white-space: pre;
+}
+.source-lines .line {
+  display: flex;
+}
+.source-lines .ln {
+  position: sticky;
+  left: 0;
+  flex-shrink: 0;
+  width: var(--gutter-width);
+  padding-right: 20px;
+  background: var(--ide-bg-editor);
+  color: var(--ide-fg-subtle);
+  text-align: right;
+  user-select: none;
+}
+.source-lines .lc {
+  flex: 1;
+  padding-right: 32px;
+}
+.source-lines .line.is-current {
+  box-shadow:
+    inset 0 1px 0 var(--ide-line-strong),
+    inset 0 -1px 0 var(--ide-line-strong);
+}
+.source-lines .line.is-current .ln {
+  color: var(--ide-fg);
+}
+
+/* Formatted Markdown previews. */
+.markdown {
+  color: var(--ide-fg);
+  font-size: 14.5px;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+.markdown > :first-child {
+  margin-top: 0;
+}
+.markdown :where(p, ul, ol, table, blockquote, pre) {
+  margin: 0 0 1rem;
+}
+.markdown h1 {
+  margin: 0 0 1rem;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.markdown h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ide-accent-text);
+}
+.markdown h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 15px;
+  font-weight: 600;
+}
+.markdown strong {
+  font-weight: 600;
+}
+.markdown a {
+  color: var(--ide-accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ide-accent-text) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.1s;
+}
+.markdown a:hover {
+  text-decoration-color: currentColor;
+}
+.markdown ul,
+.markdown ol {
+  padding-left: 1.25rem;
+}
+.markdown ul {
+  list-style: none;
+}
+.markdown ul > li {
+  position: relative;
+}
+.markdown ul > li::before {
+  content: '';
+  position: absolute;
+  top: 0.72em;
+  left: -1rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--ide-accent);
+  opacity: 0.8;
+}
+.markdown ol {
+  list-style: decimal;
+}
+.markdown li + li {
+  margin-top: 0.35rem;
+}
+.markdown li::marker {
+  color: var(--ide-fg-subtle);
+}
+.markdown code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--ide-bg-hover);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.markdown pre {
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--ide-line);
+  border-radius: 8px;
+  background: var(--ide-bg-sidebar) !important;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.markdown pre code {
+  padding: 0;
+  background: none;
+}
+.markdown blockquote {
+  padding: 0.6rem 1rem;
+  border-left: 2px solid var(--ide-accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--ide-bg-hover);
+  color: var(--ide-fg-muted);
+}
+.markdown blockquote > :last-child {
+  margin-bottom: 0;
+}
+.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.markdown th {
+  color: var(--ide-fg-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.markdown :where(th, td) {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--ide-line);
+}
+.markdown hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--ide-line);
+}
+
+/* The README is the landing page, so its heading and intro are larger. */
+.markdown[data-variant='readme'] > h1:first-child {
+  font-size: 40px;
+  letter-spacing: -0.03em;
+}
+.markdown[data-variant='readme'] > h1:first-child + p {
+  font-size: 17px;
+  color: var(--ide-fg-muted);
+}
+.markdown[data-variant='readme'] > h1:first-child + p strong {
+  color: var(--ide-fg);
+}

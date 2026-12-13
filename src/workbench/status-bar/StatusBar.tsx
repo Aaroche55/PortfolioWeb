@@ -3,8 +3,11 @@ import { executeCommand } from '@/app/commands'
 import { Icon } from '@/components/Icon'
 import type { IconName } from '@/components/icons'
 import { cx } from '@/lib/cx'
+import { useCursor } from '@/state/cursor'
+import { selectActiveTab, useEditor } from '@/state/editor'
 import { useTheme } from '@/state/theme'
 import { getTheme } from '@/themes/registry'
+import { getFile } from '@/vfs'
 import { CommandIds } from '../commandIds'
 
 export function StatusBar() {
@@ -27,6 +30,7 @@ export function StatusBar() {
       </div>
 
       <div className="flex items-stretch">
+        <EditorStatus />
         <StatusItem
           icon="paintcan"
           title="Change color theme"
@@ -40,8 +44,37 @@ export function StatusBar() {
   )
 }
 
+/** Details of the active file: cursor position or preview mode, and language. */
+function EditorStatus() {
+  const tab = useEditor(selectActiveTab)
+  const position = useCursor((state) => state.position)
+  const file = tab && getFile(tab.path)
+  if (!tab || !file) return null
+
+  return (
+    <>
+      {tab.mode === 'preview' ? (
+        <StatusItem
+          icon="open-preview"
+          title="Show Source"
+          onClick={() => executeCommand(CommandIds.togglePreview)}
+        >
+          Preview
+        </StatusItem>
+      ) : (
+        position && (
+          <StatusItem title="Cursor position">
+            Ln {position.line}, Col {position.column}
+          </StatusItem>
+        )
+      )}
+      <StatusItem title="Language mode">{file.language}</StatusItem>
+    </>
+  )
+}
+
 interface StatusItemProps {
-  icon: IconName
+  icon?: IconName
   title: string
   children?: ReactNode
   onClick?: () => void
@@ -61,7 +94,7 @@ function StatusItem({ icon, title, children, onClick, className, iconClassName }
         className,
       )}
     >
-      <Icon name={icon} size={14} className={iconClassName} />
+      {icon && <Icon name={icon} size={14} className={iconClassName} />}
       {children}
     </button>
   )
