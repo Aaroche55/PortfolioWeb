@@ -1,3 +1,4 @@
+import { PaletteHost } from '@/features/palette/PaletteHost'
 import { ActivityBar } from './activity-bar/ActivityBar'
 import { EditorArea } from './editor/EditorArea'
 import { Panel } from './panel/Panel'
@@ -22,6 +23,7 @@ export function Workbench() {
         </main>
       </div>
       <StatusBar />
+      <PaletteHost />
     </div>
   )
 }
