@@ -39,6 +39,7 @@ touched until the redesign is finished and approved.
 | Fonts | Self-hosted **Inter** (UI) and **JetBrains Mono** (code) via Fontsource | No third-party font requests |
 | Highlighting | **Shiki**, run **at build time** | VS Code's own grammars. Nothing is highlighted in the browser |
 | Markdown | **unified / remark / rehype**, run **at build time** | Previews ship as ready-made HTML |
+| Content validation | **zod**, at build time | A typo in a content file fails the build with a clear message |
 | Search | **MiniSearch** | Tiny full-text index, loaded only when Search is opened |
 | Command palette | **cmdk** | Accessible fuzzy palette, loaded on first use |
 | Panel resizing | Custom "sash" component | Sizes in pixels like VS Code, and dragging writes a CSS variable directly, so React never re-renders mid-drag |
@@ -181,7 +182,8 @@ portfolio/
   | ⌘/Ctrl+B | Show or hide the sidebar |
   | Ctrl+\` or ⌘/Ctrl+J | Show or hide the terminal |
   | Alt+W | Close tab (the browser reserves ⌘W) |
-  | Ctrl+Tab | Switch tabs |
+  | Alt+[ / Alt+] | Previous / next tab (the browser reserves Ctrl+Tab) |
+  | ⌘/Ctrl+Shift+V | Toggle preview and source |
 
 ## Tablet (768px to 1023px)
 
@@ -278,7 +280,7 @@ At the end of each phase, work pauses for a review in the browser.
   - Set up the theme system and the empty editor layout with all regions and
     resizable sashes.
   - Remove the old page code. The old content stays on `main` for reference.
-- [ ] **2. Content and editor:**
+- [x] **2. Content and editor:**
   - Build the content pipeline and migrate and rewrite the content.
   - Explorer tree, tabs, URL sync, previews, source view and breadcrumbs.
 - [ ] **3. Sidebar views:** Search, Source Control and Extensions.
