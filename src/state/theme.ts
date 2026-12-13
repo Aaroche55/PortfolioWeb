@@ -8,6 +8,8 @@ const STORAGE_KEY = 'ar.theme'
 interface ThemeState {
   themeId: ThemeId
   setTheme: (id: ThemeId) => void
+  /** Shows a theme without saving it, or restores the saved theme with `null`. */
+  previewTheme: (id: ThemeId | null) => void
   cycleTheme: () => void
 }
 
@@ -46,6 +48,8 @@ export const useTheme = create<ThemeState>()((set, get) => ({
     writeString(STORAGE_KEY, id)
     set({ themeId: id })
   },
+
+  previewTheme: (id) => applyTheme(id ?? get().themeId),
 
   cycleTheme: () => {
     const index = THEMES.findIndex((theme) => theme.id === get().themeId)
