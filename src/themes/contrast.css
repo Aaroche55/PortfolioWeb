@@ -1,0 +1,56 @@
+/* Contrast: a high-contrast theme for accessibility. Pure black, white text and strong outlines. */
+:root[data-theme='contrast'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ide-bg-titlebar: #000000;
+  --ide-bg-activitybar: #000000;
+  --ide-bg-sidebar: #000000;
+  --ide-bg-editor: #000000;
+  --ide-bg-panel: #000000;
+  --ide-bg-statusbar: #000000;
+  --ide-bg-tabs: #000000;
+  --ide-bg-tab-active: #000000;
+  --ide-bg-widget: #0b0b0b;
+  --ide-bg-input: #000000;
+  --ide-bg-hover: rgb(255 255 255 / 0.12);
+  --ide-bg-active: rgb(190 158 255 / 0.25);
+  --ide-bg-selection: rgb(190 158 255 / 0.42);
+
+  /* Text */
+  --ide-fg: #ffffff;
+  --ide-fg-muted: #e8e8e8;
+  --ide-fg-subtle: #bdbdbd;
+  --ide-fg-statusbar: #ffffff;
+
+  /* Lines */
+  --ide-line: #7a7a7a;
+  --ide-line-strong: #a8a8a8;
+
+  /* Accent */
+  --ide-accent: #b99bff;
+  --ide-accent-strong: #ccb4ff;
+  --ide-accent-text: #d6c3ff;
+  --ide-on-accent: #000000;
+  --ide-focus: #ffd23f;
+
+  /* Status */
+  --ide-success: #72f0a8;
+  --ide-warning: #ffd23f;
+  --ide-error: #ff7f8e;
+  --ide-info: #80caff;
+
+  --ide-shadow-widget: 0 0 0 1px #a8a8a8;
+
+  /* Syntax */
+  --shiki-foreground: #ffffff;
+  --shiki-background: transparent;
+  --shiki-token-keyword: #d6c3ff;
+  --shiki-token-string: #a4f2bd;
+  --shiki-token-function: #93d6ff;
+  --shiki-token-constant: #ffca8f;
+  --shiki-token-parameter: #ffb8dc;
+  --shiki-token-comment: #bdbdbd;
+  --shiki-token-punctuation: #e8e8e8;
+  --shiki-token-link: #d6c3ff;
+}

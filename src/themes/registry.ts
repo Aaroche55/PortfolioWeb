@@ -6,7 +6,7 @@
 export interface ThemeMeta {
   id: string
   label: string
-  kind: 'dark' | 'light'
+  kind: 'dark' | 'light' | 'high contrast'
   /** Colour of the browser UI (`<meta name="theme-color">`). Matches the title bar. */
   chrome: string
 }
@@ -14,6 +14,9 @@ export interface ThemeMeta {
 export const THEMES = [
   { id: 'amethyst', label: 'Amethyst', kind: 'dark', chrome: '#0e0c14' },
   { id: 'daylight', label: 'Daylight', kind: 'light', chrome: '#f3f1f8' },
+  { id: 'ember', label: 'Ember', kind: 'dark', chrome: '#16120e' },
+  { id: 'neon', label: 'Neon', kind: 'dark', chrome: '#110a1d' },
+  { id: 'contrast', label: 'Contrast', kind: 'high contrast', chrome: '#000000' },
 ] as const satisfies readonly ThemeMeta[]
 
 export type ThemeId = (typeof THEMES)[number]['id']

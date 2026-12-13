@@ -1,0 +1,57 @@
+/* Neon: a synthwave-style dark theme, hot pink and electric cyan on deep purple. */
+:root[data-theme='neon'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ide-bg-titlebar: #110a1d;
+  --ide-bg-activitybar: #110a1d;
+  --ide-bg-sidebar: #160e26;
+  --ide-bg-editor: #1a102e;
+  --ide-bg-panel: #160e26;
+  --ide-bg-statusbar: #110a1d;
+  --ide-bg-tabs: #160e26;
+  --ide-bg-tab-active: #1a102e;
+  --ide-bg-widget: #23163b;
+  --ide-bg-input: #1e1333;
+  --ide-bg-hover: rgb(255 255 255 / 0.06);
+  --ide-bg-active: rgb(255 70 170 / 0.17);
+  --ide-bg-selection: rgb(255 70 170 / 0.3);
+
+  /* Text */
+  --ide-fg: #f4ebff;
+  --ide-fg-muted: #bba9d8;
+  --ide-fg-subtle: #816da1;
+  --ide-fg-statusbar: #bba9d8;
+
+  /* Lines */
+  --ide-line: #2b1c46;
+  --ide-line-strong: #3e2a61;
+
+  /* Accent */
+  --ide-accent: #ff46aa;
+  --ide-accent-strong: #ff69bb;
+  --ide-accent-text: #ff80c8;
+  --ide-on-accent: #1d0816;
+  --ide-focus: #3ee6f0;
+
+  /* Status */
+  --ide-success: #5df2b0;
+  --ide-warning: #ffd54f;
+  --ide-error: #ff4d6d;
+  --ide-info: #3ee6f0;
+
+  --ide-shadow-widget: 0 12px 36px -8px rgb(255 70 170 / 0.25), 0 0 0 1px rgb(255 255 255 / 0.07);
+
+  /* Syntax */
+  --shiki-foreground: #f4ebff;
+  --shiki-background: transparent;
+  --shiki-token-keyword: #ff6ec7;
+  --shiki-token-string: #ffa25f;
+  --shiki-token-string-expression: #ffa25f;
+  --shiki-token-function: #3ee6f0;
+  --shiki-token-constant: #ff8f7a;
+  --shiki-token-parameter: #ffd54f;
+  --shiki-token-comment: #8a7fb5;
+  --shiki-token-punctuation: #bba9d8;
+  --shiki-token-link: #3ee6f0;
+}
