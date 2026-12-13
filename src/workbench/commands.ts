@@ -2,7 +2,10 @@ import { registerCommands, type Command } from '@/app/commands'
 import { SITE } from '@/app/site'
 import { usePalette } from '@/features/palette/state'
 import { useSearch } from '@/features/search/state'
+import { useOutput } from '@/features/output/state'
 import { useTerminal } from '@/features/terminal/state'
+import { useEditor } from '@/state/editor'
+import { WELCOME_PATH } from '@/state/editorInputs'
 import { useLayout } from '@/state/layout'
 import { useTheme } from '@/state/theme'
 import { getFile, PROFILE } from '@/vfs'
@@ -101,6 +104,41 @@ export function registerWorkbenchCommands(): () => void {
       title: 'Contact Aaron',
       category: 'Help',
       run: () => openPath('contact.sh'),
+    },
+    {
+      id: CommandIds.runContact,
+      title: 'Run contact.sh',
+      category: 'Terminal',
+      run: () => {
+        openPath('contact.sh')
+        void import('@/features/contact/send').then((module) => module.runContactScript())
+      },
+    },
+    {
+      id: CommandIds.showWelcome,
+      title: 'Welcome',
+      category: 'Help',
+      run: () => useEditor.getState().openFile(WELCOME_PATH, { pinned: true }),
+    },
+    {
+      id: CommandIds.showProblems,
+      title: 'Show Problems',
+      category: 'View',
+      keybinding: 'mod+shift+m',
+      run: () => layout().openPanelTab('problems'),
+    },
+    {
+      id: CommandIds.showOutput,
+      title: 'Show Output',
+      category: 'View',
+      keybinding: 'mod+shift+u',
+      run: () => layout().openPanelTab('output'),
+    },
+    {
+      id: CommandIds.clearOutput,
+      title: 'Clear Output',
+      category: 'Output',
+      run: () => useOutput.getState().clear(),
     },
     {
       id: CommandIds.viewSource,
