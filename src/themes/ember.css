@@ -20,7 +20,7 @@
   /* Text */
   --ide-fg: #ebe0d2;
   --ide-fg-muted: #b5a592;
-  --ide-fg-subtle: #806f5f;
+  --ide-fg-subtle: #9b8b79;
   --ide-fg-statusbar: #b5a592;
 
   /* Lines */
@@ -51,7 +51,7 @@
   --shiki-token-function: #e7c37e;
   --shiki-token-constant: #d6a2d0;
   --shiki-token-parameter: #f2a868;
-  --shiki-token-comment: #806f5f;
+  --shiki-token-comment: #9b8b79;
   --shiki-token-punctuation: #a8998a;
   --shiki-token-link: #f2a868;
 }

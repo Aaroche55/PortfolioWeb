@@ -22,7 +22,7 @@
   /* Text */
   --ide-fg: #e8e4f2;
   --ide-fg-muted: #a59eb8;
-  --ide-fg-subtle: #6c6581;
+  --ide-fg-subtle: #8b849f;
   --ide-fg-statusbar: #a59eb8;
 
   /* Lines */
@@ -30,8 +30,8 @@
   --ide-line-strong: #38324a;
 
   /* Accent */
-  --ide-accent: #8b5cf6;
-  --ide-accent-strong: #9d74ff;
+  --ide-accent: #7c4dff;
+  --ide-accent-strong: #6b3cf2;
   --ide-accent-text: #b9a0ff;
   --ide-on-accent: #ffffff;
   --ide-focus: #a78bfa;
@@ -53,7 +53,7 @@
   --shiki-token-function: #84b4ff;
   --shiki-token-constant: #ffb48a;
   --shiki-token-parameter: #f5a9d0;
-  --shiki-token-comment: #6c6581;
+  --shiki-token-comment: #8b849f;
   --shiki-token-punctuation: #9b94ae;
   --shiki-token-link: #b9a0ff;
 }
