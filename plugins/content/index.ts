@@ -43,9 +43,9 @@ export function content(options: { dir: string }): Plugin {
         this.addWatchFile(entry.absolutePath)
 
         if (!entry.content) {
-          // Binary files are emitted as hashed assets by Vite's `?url` handling.
+          // Binary files are always emitted as real files (never inlined), so they can be downloaded.
           return [
-            `import url from ${JSON.stringify(`${entry.absolutePath}?url`)}`,
+            `import url from ${JSON.stringify(`${entry.absolutePath}?url&no-inline`)}`,
             `export default { source: null, preview: { view: ${JSON.stringify(entry.file.view)}, url } }`,
           ].join('\n')
         }
