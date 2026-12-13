@@ -3,6 +3,10 @@
 /* Themes: one file per theme, registered in src/themes/registry.ts. */
 @import '../themes/amethyst.css';
 @import '../themes/daylight.css';
+@import './editor.css';
+
+/* Content files are data, not markup: don't scan them for class names. */
+@source not '../content';
 
 /* Only semantic colours are available, so every utility follows the theme. */
 @theme {
@@ -50,6 +54,12 @@
   --color-info: var(--ide-info);
 
   --shadow-widget: var(--ide-shadow-widget);
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
 }
 
 @layer base {
@@ -104,6 +114,14 @@
   :root[data-resizing='horizontal'] * {
     cursor: ns-resize !important;
     user-select: none !important;
+  }
+}
+
+/* Scrollable but without a visible scrollbar, e.g. the tab strip. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 

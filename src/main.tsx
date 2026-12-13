@@ -5,14 +5,25 @@ import '@fontsource-variable/jetbrains-mono'
 import '@/styles/index.css'
 import { App } from '@/app/App'
 import { installKeybindings } from '@/app/keybindings'
+import { installRouter } from '@/app/router'
+import { prefetchAllWhenIdle } from '@/vfs'
 import { registerWorkbenchCommands } from '@/workbench/commands'
+import { registerEditorCommands } from '@/workbench/editor/commands'
+import { installAutoReveal } from '@/workbench/editor/navigation'
 
 // Commands exist before the first render, so the UI can read their keybindings.
 registerWorkbenchCommands()
+registerEditorCommands()
 installKeybindings()
+
+// Open the file named by the URL before the first render, so there is no flash of an empty editor.
+installRouter()
+installAutoReveal()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 )
+
+prefetchAllWhenIdle()

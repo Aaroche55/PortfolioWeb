@@ -11,6 +11,13 @@ export const CommandIds = {
   showExtensions: 'view.showExtensions',
   toggleTerminal: 'terminal.toggle',
   nextTheme: 'preferences.nextTheme',
+  togglePreview: 'editor.togglePreview',
+  closeEditor: 'editor.close',
+  closeAllEditors: 'editor.closeAll',
+  nextEditor: 'editor.next',
+  previousEditor: 'editor.previous',
+  collapseFolders: 'explorer.collapseFolders',
+  revealActiveFile: 'explorer.revealActiveFile',
 } as const
 
 export type CommandId = (typeof CommandIds)[keyof typeof CommandIds]
