@@ -273,7 +273,7 @@ portfolio/
 
 At the end of each phase, work pauses for a review in the browser.
 
-- [ ] **1. Foundation:**
+- [x] **1. Foundation:**
   - Upgrade the tooling and move to TypeScript, ESLint and Prettier.
   - Set up the theme system and the empty editor layout with all regions and
     resizable sashes.
