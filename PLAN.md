@@ -291,7 +291,7 @@ At the end of each phase, work pauses for a review in the browser.
 - [x] **5. Features:**
   - Welcome tab, contact form, and the Problems and Output panels.
   - All themes and the CV switch.
-- [ ] **6. Responsive:** the tablet and mobile layouts.
+- [x] **6. Responsive:** the tablet and mobile layouts.
 - [ ] **7. Polish and launch:**
   - Motion, accessibility and performance passes.
   - Per-route meta and prerendered HTML for SEO and link previews.
