@@ -17,6 +17,7 @@ export const CommandIds = {
   nextEditor: 'editor.next',
   previousEditor: 'editor.previous',
   collapseFolders: 'explorer.collapseFolders',
+  clearSearch: 'search.clear',
   revealActiveFile: 'explorer.revealActiveFile',
 } as const
 
