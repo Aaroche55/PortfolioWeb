@@ -1,11 +1,10 @@
 import { executeCommand } from '@/app/commands'
 import { Icon } from '@/components/Icon'
 import { IconButton } from '@/components/IconButton'
+import { preloadPalette } from '@/features/palette/load'
 import { useLayout } from '@/state/layout'
 import { CommandIds } from '../commandIds'
-
-// Wired up in Phase 4, with the command registry behind each item.
-const MENUS = ['File', 'View', 'Go', 'Terminal', 'Help'] as const
+import { MenuBar } from './MenuBar'
 
 export function TitleBar() {
   const sidebarVisible = useLayout((state) => state.sidebarVisible)
@@ -15,22 +14,13 @@ export function TitleBar() {
     <header className="relative flex h-[38px] shrink-0 items-center gap-3 border-b border-line bg-titlebar px-3 select-none">
       <WindowControls />
 
-      <nav aria-label="Menu" className="flex items-center">
-        {MENUS.map((menu) => (
-          <button
-            key={menu}
-            type="button"
-            className="h-6 rounded-md px-2 text-fg-muted transition-colors duration-100 hover:bg-hover hover:text-fg"
-          >
-            {menu}
-          </button>
-        ))}
-      </nav>
+      <MenuBar />
 
       <div className="absolute left-1/2 w-[min(36vw,520px)] -translate-x-1/2">
         <button
           type="button"
           onClick={() => executeCommand(CommandIds.quickOpen)}
+          onPointerEnter={preloadPalette}
           className="flex h-[26px] w-full items-center justify-center gap-2 rounded-md border border-line bg-input text-[12px] text-fg-muted transition-colors duration-100 hover:border-line-strong hover:text-fg"
         >
           <Icon name="search" size={14} />

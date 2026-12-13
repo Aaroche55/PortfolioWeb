@@ -1,17 +1,35 @@
-import { executeCommand, getCommand } from '@/app/commands'
+import { useState, type MouseEvent } from 'react'
+import { getCommand } from '@/app/commands'
 import { Icon } from '@/components/Icon'
+import { MenuPopup } from '@/components/Menu'
 import type { IconName } from '@/components/icons'
 import { cx } from '@/lib/cx'
 import { formatChord } from '@/lib/keys'
 import { useLayout } from '@/state/layout'
-import { CommandIds } from '../commandIds'
 import { preloadSidebarView } from '../sidebar/viewLoaders'
 import { SIDEBAR_VIEWS } from '../sidebar/views'
+import { ACCOUNT_MENU, MANAGE_MENU } from '../title-bar/menus'
 
 export function ActivityBar() {
   const sidebarVisible = useLayout((state) => state.sidebarVisible)
   const sidebarView = useLayout((state) => state.sidebarView)
   const toggleView = useLayout((state) => state.toggleView)
+  const [menu, setMenu] = useState<{
+    id: 'account' | 'manage'
+    anchor: DOMRect
+    keyboard: boolean
+  } | null>(null)
+
+  function toggleMenu(id: 'account' | 'manage', event: MouseEvent<HTMLButtonElement>) {
+    if (menu?.id === id) setMenu(null)
+    else {
+      setMenu({
+        id,
+        anchor: event.currentTarget.getBoundingClientRect(),
+        keyboard: event.detail === 0,
+      })
+    }
+  }
 
   return (
     <nav
@@ -36,13 +54,31 @@ export function ActivityBar() {
       </div>
 
       <div className="flex flex-col">
-        <ActivityItem icon="account" label="Accounts" />
+        <ActivityItem
+          icon="account"
+          label="Accounts"
+          active={menu?.id === 'account'}
+          onClick={(event) => toggleMenu('account', event)}
+        />
         <ActivityItem
           icon="settings-gear"
           label="Manage"
-          onClick={() => executeCommand(CommandIds.nextTheme)}
+          active={menu?.id === 'manage'}
+          onClick={(event) => toggleMenu('manage', event)}
         />
       </div>
+
+      {menu && (
+        <MenuPopup
+          key={menu.id}
+          entries={menu.id === 'account' ? ACCOUNT_MENU : MANAGE_MENU}
+          label={menu.id === 'account' ? 'Accounts' : 'Manage'}
+          anchor={menu.anchor}
+          placement="right"
+          autoFocus={menu.keyboard}
+          onClose={() => setMenu(null)}
+        />
+      )}
     </nav>
   )
 }
@@ -52,7 +88,7 @@ interface ActivityItemProps {
   label: string
   active?: boolean
   badge?: number
-  onClick?: () => void
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void
   onPointerEnter?: () => void
 }
 
@@ -63,6 +99,7 @@ function ActivityItem({ icon, label, active, badge, onClick, onPointerEnter }: A
       aria-label={label}
       title={label}
       aria-pressed={active}
+      data-menu-trigger
       onClick={onClick}
       onPointerEnter={onPointerEnter}
       className={cx(
