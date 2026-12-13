@@ -96,7 +96,7 @@ function ActivityItem({ icon, label, active, badge, onClick, onPointerEnter }: A
   return (
     <button
       type="button"
-      aria-label={label}
+      aria-label={badge ? `${label}, ${badge} pending` : label}
       title={label}
       aria-pressed={active}
       data-menu-trigger
@@ -112,7 +112,10 @@ function ActivityItem({ icon, label, active, badge, onClick, onPointerEnter }: A
     >
       <Icon name={icon} size={24} />
       {!!badge && (
-        <span className="absolute right-2 bottom-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9.5px] leading-none font-semibold text-on-accent">
+        <span
+          aria-hidden
+          className="absolute right-2 bottom-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9.5px] leading-none font-semibold text-on-accent"
+        >
           {badge}
         </span>
       )}

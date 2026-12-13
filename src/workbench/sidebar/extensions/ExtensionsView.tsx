@@ -16,10 +16,10 @@ const SKILLS_FILE = 'package.json'
 
 /** Tile colours per package.json field. */
 const GROUP_TONES: Record<string, string> = {
-  dependencies: 'bg-accent/15 text-accent-text',
-  mlDependencies: 'bg-info/15 text-info',
-  roboticsDependencies: 'bg-success/15 text-success',
-  devDependencies: 'bg-warning/15 text-warning',
+  dependencies: 'bg-accent/10 text-accent-text',
+  mlDependencies: 'bg-info/10 text-info',
+  roboticsDependencies: 'bg-success/10 text-success',
+  devDependencies: 'bg-warning/10 text-warning',
 }
 
 const STARS: Record<SkillLevel, number> = { familiar: 1, proficient: 2, advanced: 3 }

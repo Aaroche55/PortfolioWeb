@@ -33,7 +33,9 @@ export function MobileWorkbench() {
       className="flex h-dvh flex-col overflow-hidden bg-editor pt-[env(safe-area-inset-top)] text-fg"
     >
       <MobileTopBar />
-      <EditorArea compact />
+      <main className="flex min-h-0 flex-1 flex-col">
+        <EditorArea compact />
+      </main>
       <div className="pb-[env(safe-area-inset-bottom)]">
         <StatusBar />
       </div>

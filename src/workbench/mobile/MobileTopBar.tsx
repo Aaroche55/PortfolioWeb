@@ -26,13 +26,13 @@ export function MobileTopBar() {
         type="button"
         onClick={() => executeCommand(CommandIds.quickOpen)}
         className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md px-2 text-[14px]"
-        aria-label={input ? `Switch file (current: ${input.name})` : 'Switch file'}
       >
         {input ? (
           <>
             <EditorIcon path={input.path} name={input.name} />
             {input.dir && <span className="shrink truncate text-fg-subtle">{input.dir} ›</span>}
             <span className="truncate font-medium text-fg">{input.name}</span>
+            <span className="sr-only">, switch file</span>
           </>
         ) : (
           <span className="text-fg-muted">aaron-roche</span>

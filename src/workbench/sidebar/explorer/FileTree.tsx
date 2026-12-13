@@ -117,7 +117,11 @@ export function FileTree() {
       ref={treeRef}
       role="tree"
       aria-label="Portfolio files"
-      aria-activedescendant={focusedPath ? rowId(focusedPath) : undefined}
+      aria-activedescendant={
+        focusedPath && rows.some((row) => row.node.path === focusedPath)
+          ? rowId(focusedPath)
+          : undefined
+      }
       tabIndex={0}
       onKeyDown={handleKeyDown}
       className="group/tree pb-2 outline-none"
