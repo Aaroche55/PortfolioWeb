@@ -31,12 +31,18 @@ jobs:
 
       - run: npm run build
 
+      # gh-pages commits as the user in git config. Its --user option can't be
+      # used: it rejects the "[bot]" in GitHub's standard bot email address.
+      - name: Set the commit author
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Publish to gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >
           npx gh-pages
           --dist dist
-          --user "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
           --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           --message "Deploy ${GITHUB_SHA::7}"
