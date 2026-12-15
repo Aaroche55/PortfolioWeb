@@ -116,6 +116,29 @@ npm run lint       # ESLint
 npm run format     # Prettier
 ```
 
+## Testing
+
+```sh
+npm test             # unit tests (Vitest)
+npm run test:watch   # unit tests, rerun on every change
+npm run test:e2e     # smoke tests in a real browser (Playwright)
+npm run lighthouse   # Lighthouse scores, phone and desktop
+```
+
+- **Unit tests** sit next to the code they test (`*.test.ts`). They cover the
+  content plugin's validation and BibTeX parsing, the terminal's argument
+  parsing, paths, commands and tab completion, and the command palette's
+  fuzzy matching. They run against the real files in `src/content/`.
+- **Smoke tests** live in [`e2e/`](e2e). They build the site, serve it, and
+  open each main page at desktop, tablet and phone sizes, checking that it
+  loads without errors, shows its content, uses the right layout and doesn't
+  scroll sideways. The first run needs a browser: `npx playwright install chromium`.
+- **Lighthouse** checks five pages against
+  [`lighthouserc.json`](lighthouserc.json): 100 for accessibility, best
+  practices and SEO, and at least 90 for performance, which varies from run to
+  run. Reports are written to `lighthouse/`. It needs Chrome; to use
+  Playwright's Chromium, set `CHROME_PATH` to its `chrome` executable.
+
 ## Deploying
 
 Every push to `main` deploys the site. The
@@ -124,9 +147,11 @@ Every push to `main` deploys the site. The
 (`public/CNAME`). To redeploy without a new commit, run the workflow from the
 Actions tab.
 
-Pull requests are linted and built by the
-[Check workflow](.github/workflows/check.yml), so a change that would break
-the deploy shows up before it's merged.
+Every pull request runs the [Check workflow](.github/workflows/check.yml):
+lint, build and unit tests, the smoke tests, and Lighthouse. A change that
+would break the deploy, the layout or the scores shows up before it's merged.
+If the smoke tests fail, the Playwright report is attached to the run; the
+Lighthouse reports always are.
 
 To deploy from your own machine instead:
 
