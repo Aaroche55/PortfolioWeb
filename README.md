@@ -118,13 +118,21 @@ npm run format     # Prettier
 
 ## Deploying
 
+Every push to `main` deploys the site. The
+[Deploy workflow](.github/workflows/deploy.yml) builds it and publishes
+`dist/` to the `gh-pages` branch, which GitHub Pages serves at aaronroche.ie
+(`public/CNAME`). To redeploy without a new commit, run the workflow from the
+Actions tab.
+
+Pull requests are linted and built by the
+[Check workflow](.github/workflows/check.yml), so a change that would break
+the deploy shows up before it's merged.
+
+To deploy from your own machine instead:
+
 ```sh
 npm run deploy
 ```
-
-This builds the site and publishes `dist/` to the `gh-pages` branch, which
-GitHub Pages serves at aaronroche.ie (`public/CNAME`). Merging into `main`
-doesn't change the live site; only `npm run deploy` does.
 
 ## How it's built
 
