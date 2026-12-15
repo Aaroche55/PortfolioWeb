@@ -10,6 +10,7 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "lint": "eslint .",
     "format": "prettier --write .",
     "predeploy": "npm run build",
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.19",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@rolldown/plugin-babel": "^0.3.2",
     "@shikijs/rehype": "^4.6.1",
     "@tailwindcss/vite": "^4.3.5",
