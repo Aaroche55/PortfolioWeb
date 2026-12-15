@@ -35,7 +35,8 @@
   --ide-focus: #7c3aed;
 
   /* Status */
-  --ide-success: #15803d;
+  /* Dark enough for 11px text on a 12% tint of itself (4.8:1) and on the status bar (5.1:1). */
+  --ide-success: #16763a;
   --ide-warning: #b45309;
   --ide-error: #dc2626;
   --ide-info: #1d4ed8;
