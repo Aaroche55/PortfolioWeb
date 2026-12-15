@@ -20,7 +20,7 @@ export function EducationPreview({ path, data }: { path: string; data: Education
                 {degree.start} – {degree.end}
               </MetaItem>
               <MetaItem icon="location">{degree.location}</MetaItem>
-              {degree.gpa && <MetaItem icon="mortar-board">GPA {degree.gpa}</MetaItem>}
+              {degree.qca && <MetaItem icon="mortar-board">QCA {degree.qca}</MetaItem>}
             </div>
           </header>
 

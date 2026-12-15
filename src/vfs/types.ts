@@ -106,7 +106,7 @@ export interface Degree {
   start: number
   end: number
   status: string
-  gpa?: string
+  qca?: string
   coursework: string[]
   achievements: string[]
 }

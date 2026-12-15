@@ -44,7 +44,7 @@ export const education = z.strictObject({
       start: z.int(),
       end: z.int(),
       status: text,
-      gpa: text.optional(),
+      qca: text.optional(),
       coursework: z.array(text).default([]),
       achievements: z.array(text).default([]),
     }),
