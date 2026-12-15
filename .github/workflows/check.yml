@@ -58,3 +58,36 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  lighthouse:
+    name: Lighthouse (phone and desktop)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # Scores are checked against lighthouserc.json: 100 for accessibility,
+      # best practices and SEO, and at least 90 for performance, which varies
+      # from run to run on shared CI machines.
+      - name: Lighthouse, phone settings
+        run: npx lhci autorun
+
+      - name: Lighthouse, desktop settings
+        if: ${{ !cancelled() }}
+        run: npx lhci autorun --collect.settings.preset=desktop --upload.outputDir=lighthouse/desktop
+
+      - name: Upload the reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: lighthouse/
+          retention-days: 14
