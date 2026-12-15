@@ -1,0 +1,42 @@
+name: Deploy
+
+# Builds the site and publishes dist/ to the gh-pages branch, which GitHub
+# Pages serves at aaronroche.ie. Runs on every push to main, or by hand from
+# the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # push to the gh-pages branch
+
+# Never run two deploys at once; a newer push waits for the current one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Publish to gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          npx gh-pages
+          --dist dist
+          --user "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          --message "Deploy ${GITHUB_SHA::7}"
