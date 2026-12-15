@@ -31,3 +31,10 @@ Thumbs.db
 
 # Tailwind generated files (optional if generated at build)
 /public/assets/css/tailwind.css
+
+# Test output
+/test-results/
+/playwright-report/
+/blob-report/
+/lighthouse/
+/.lighthouseci/
